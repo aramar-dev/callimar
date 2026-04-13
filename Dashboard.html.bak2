@@ -1,0 +1,3262 @@
+<!doctype html>
+<html>
+  <head>
+    <base target="_top" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+      /* ========================================================= */
+      /* VARIABLES CSS (PALETA OFICIAL GOOGLE MATERIAL 3)          */
+      /* ========================================================= */
+      :root {
+        /* MODO CLARO */
+        --bg-body: #f0f4f8;
+        --bg-surface: #ffffff;
+        --text-main: #1f1f1f;
+        --text-muted: #5f6368;
+        --border-color: #e0e2e0;
+        --hover-bg: #f1f3f4;
+        --shadow-base: rgba(0, 0, 0, 0.08);
+
+        --primary: #3c2e59;
+        --btn-active-bg: #e8e0f8;
+        --btn-active-txt: #261b3d;
+        --primary-alpha-12: rgba(60, 46, 89, 0.12);
+        --primary-alpha-8: rgba(60, 46, 89, 0.08);
+        --primary-alpha-4: rgba(60, 46, 89, 0.04);
+
+        --table-header-bg: #f8f9fa;
+        --table-header-txt: #3c4043;
+        --total-row-bg: #f3efff;
+        --total-row-txt: #3c2e59;
+
+        /* PALETA DE ESTATUS */
+        --color-status-limpia: #1ea446;
+        --color-status-sucia: #f9ab00;
+        --color-status-ocupa: #1a73e8;
+        --color-status-bloq: #d93025;
+        --color-status-text: #ffffff;
+        --color-status-text-sucia: #1f1f1f;
+
+        /* LOADING OVERLAY */
+        --loading-overlay-bg: rgba(255, 255, 255, 0.4);
+        --loading-spinner-color: #3c2e59;
+
+        /* COLORES SECUNDARIOS MD3 */
+        --secondary: #34a853;
+        --secondary-container: #e6f4ea;
+        --on-secondary: #ffffff;
+        --on-secondary-container: #0f3e1e;
+
+        /* COLORES TERCIARIOS MD3 */
+        --tertiary: #7b68ad;
+        --tertiary-container: #eee0ff;
+        --on-tertiary: #ffffff;
+        --on-tertiary-container: #2d1344;
+
+        /* ERROR MD3 */
+        --error: #b3261e;
+        --error-container: #f9dedc;
+        --on-error: #ffffff;
+        --on-error-container: #410e0b;
+
+        /* SUPERFICIES VARIANTES MD3 */
+        --surface-variant: #dde4eb;
+        --on-surface-variant: #47474e;
+        --outline: #79747e;
+        --outline-variant: #c9c7cf;
+
+        /* ELEVACIONES MD3 */
+        --elevation-0: none;
+        --elevation-1:
+          0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+        --elevation-2:
+          0 3px 6px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.12);
+        --elevation-3:
+          0 10px 20px rgba(0, 0, 0, 0.15), 0 3px 6px rgba(0, 0, 0, 0.1);
+        --elevation-4:
+          0 15px 25px rgba(0, 0, 0, 0.15), 0 5px 10px rgba(0, 0, 0, 0.05);
+
+        /* ESPACIADO MD3 */
+        --space-xs: 4px;
+        --space-sm: 8px;
+        --space-md: 16px;
+        --space-lg: 24px;
+        --space-xl: 32px;
+        --space-2xl: 48px;
+      }
+
+      body.dark-mode {
+        /* MODO OSCURO (INVERTIDO Y PROFUNDO) */
+        --bg-body: #202124; /* Fondo general más claro */
+        --bg-surface: #17181a; /* Contenedor central más oscuro */
+        --text-main: #e3e3e3;
+        --text-muted: #8e918f;
+        --border-color: #3c4043;
+        --hover-bg: #303134;
+        --shadow-base: rgba(0, 0, 0, 0.6);
+
+        --primary: #bca3f0;
+        --btn-active-bg: #3c2e59;
+        --btn-active-txt: #e8e0f8;
+        --primary-alpha-12: rgba(188, 163, 240, 0.12);
+        --primary-alpha-8: rgba(188, 163, 240, 0.08);
+        --primary-alpha-4: rgba(188, 163, 240, 0.04);
+
+        --table-header-bg: #202124;
+        --table-header-txt: #e3e3e3;
+        --total-row-bg: #2b243d;
+        --total-row-txt: #bca3f0;
+
+        --color-status-limpia: #34a853;
+        --color-status-sucia: #fbbc04;
+        --color-status-ocupa: #8ab4f8;
+        --color-status-bloq: #f28b82;
+        --color-status-text: #17181a;
+        --color-status-text-sucia: #17181a;
+
+        /* LOADING OVERLAY */
+        --loading-overlay-bg: rgba(0, 0, 0, 0.6);
+        --loading-spinner-color: #bca3f0;
+
+        /* COLORES SECUNDARIOS MD3 OSCURO */
+        --secondary: #aecf63;
+        --secondary-container: #1b4d1a;
+        --on-secondary: #1f3e1e;
+        --on-secondary-container: #c9ed8f;
+
+        /* COLORES TERCIARIOS MD3 OSCURO */
+        --tertiary: #d8bef6;
+        --tertiary-container: #5a4070;
+        --on-tertiary: #452458;
+        --on-tertiary-container: #eee0ff;
+
+        /* ERROR MD3 OSCURO */
+        --error: #f2b8b5;
+        --error-container: #8c1d18;
+        --on-error: #601410;
+        --on-error-container: #f9dedc;
+
+        /* SUPERFICIES VARIANTES MD3 OSCURO */
+        --surface-variant: #49454e;
+        --on-surface-variant: #cac7d0;
+        --outline: #938f99;
+        --outline-variant: #49454e;
+
+        /* ELEVACIONES MD3 (OSCURO) */
+        --elevation-0: none;
+        --elevation-1:
+          0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.4);
+        --elevation-2:
+          0 3px 6px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.4);
+        --elevation-3:
+          0 10px 20px rgba(0, 0, 0, 0.4), 0 3px 6px rgba(0, 0, 0, 0.45);
+        --elevation-4:
+          0 15px 25px rgba(0, 0, 0, 0.4), 0 5px 10px rgba(0, 0, 0, 0.5);
+
+        /* ESPACIADO MD3 (igual para ambos temas) */
+        --space-xs: 4px;
+        --space-sm: 8px;
+        --space-md: 16px;
+        --space-lg: 24px;
+        --space-xl: 32px;
+        --space-2xl: 48px;
+      }
+
+      /* ========================================================= */
+      /* TIPOGRAFÍA MATERIAL DESIGN 3 - CLASES REUTILIZABLES      */
+      /* ========================================================= */
+
+      .material-symbols-outlined {
+        font-family: "Material Symbols Outlined";
+        font-weight: normal;
+        font-style: normal;
+        font-size: 24px;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-block;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        -webkit-font-feature-settings: "liga";
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* DISPLAY STYLES - Headlines Grandes */
+      .display-large {
+        font-family: "Roboto", sans-serif;
+        font-size: 57px;
+        font-weight: 400;
+        line-height: 64px;
+        letter-spacing: -0.25px;
+      }
+      .display-medium {
+        font-family: "Roboto", sans-serif;
+        font-size: 45px;
+        font-weight: 400;
+        line-height: 52px;
+        letter-spacing: 0px;
+      }
+      .display-small {
+        font-family: "Roboto", sans-serif;
+        font-size: 36px;
+        font-weight: 400;
+        line-height: 44px;
+        letter-spacing: 0px;
+      }
+
+      /* HEADLINE STYLES - Títulos Grandes */
+      .headline-large {
+        font-family: "Roboto", sans-serif;
+        font-size: 32px;
+        font-weight: 400;
+        line-height: 40px;
+        letter-spacing: 0px;
+      }
+      .headline-medium {
+        font-family: "Roboto", sans-serif;
+        font-size: 28px;
+        font-weight: 500;
+        line-height: 36px;
+        letter-spacing: 0px;
+      }
+      .headline-small {
+        font-family: "Roboto", sans-serif;
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 32px;
+        letter-spacing: 0px;
+      }
+
+      /* TITLE STYLES - Títulos de Secciones */
+      .title-large {
+        font-family: "Roboto", sans-serif;
+        font-size: 22px;
+        font-weight: 500;
+        line-height: 28px;
+        letter-spacing: 0px;
+      }
+      .title-medium {
+        font-family: "Roboto", sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 24px;
+        letter-spacing: 0.15px;
+      }
+      .title-small {
+        font-family: "Roboto", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+        letter-spacing: 0.1px;
+      }
+
+      /* BODY STYLES - Texto Regular */
+      .body-large {
+        font-family: "Roboto", sans-serif;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 24px;
+        letter-spacing: 0.5px;
+      }
+      .body-medium {
+        font-family: "Roboto", sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 20px;
+        letter-spacing: 0.25px;
+      }
+      .body-small {
+        font-family: "Roboto", sans-serif;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 16px;
+        letter-spacing: 0.4px;
+      }
+
+      /* LABEL STYLES - Etiquetas y Pequeño Texto */
+      .label-large {
+        font-family: "Roboto", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+        letter-spacing: 0.1px;
+      }
+      .label-medium {
+        font-family: "Roboto", sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 16px;
+        letter-spacing: 0.5px;
+      }
+      .label-small {
+        font-family: "Roboto", sans-serif;
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 16px;
+        letter-spacing: 0.5px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Roboto", sans-serif;
+        margin: 0;
+        padding: 0;
+        background: var(--bg-body);
+        color: var(--text-main);
+        overflow: hidden;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        transition:
+          background 0.3s,
+          color 0.3s;
+      }
+
+      /* ========================================================= */
+      /* CUSTOM SCROLLBARS (ADIÓS BARRA BLANCA CORRIENTE)          */
+      /* ========================================================= */
+      ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+        margin: 8px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background-color: var(--border-color);
+        border-radius: 10px;
+        border: 2px solid var(--bg-surface);
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background-color: var(--text-muted);
+      }
+      #ganttContainer::-webkit-scrollbar-corner {
+        background: transparent;
+      }
+
+      /* ========================================================= */
+      /* RIPPLE EFFECT MD3 (MATERIAL DESIGN 3 INTERACTIVITY)      */
+      /* ========================================================= */
+      .ripple {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .ripple::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        transition:
+          width 0.6s ease-out,
+          height 0.6s ease-out,
+          opacity 0.6s ease-out;
+        opacity: 1;
+      }
+
+      .ripple:active::before {
+        width: 300px;
+        height: 300px;
+        opacity: 0;
+      }
+
+      /* Ripple para modo oscuro */
+      body.dark-mode .ripple::before {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      /* ========================================================= */
+      /* GLOBAL HEADER (DISEÑO MD3 LIMPIO)                         */
+      /* ========================================================= */
+      .global-header {
+        height: 72px;
+        flex-shrink: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: var(--space-sm) var(--space-lg);
+        background: var(--bg-body);
+        z-index: 200;
+        border-bottom: none;
+        box-shadow: none;
+        transition:
+          background 0.3s,
+          box-shadow 0.3s;
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: var(--space-lg);
+        flex: 1;
+      }
+      .menu-btn {
+        background: transparent;
+        border: none;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        color: var(--text-main);
+        transition:
+          background 0.2s,
+          box-shadow 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+      .menu-btn:hover:not(:disabled) {
+        background: var(--hover-bg);
+        box-shadow: var(--elevation-1);
+      }
+      .menu-btn:active:not(:disabled) {
+        box-shadow: var(--elevation-2);
+      }
+      .menu-btn:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+      .menu-btn svg {
+        fill: currentColor;
+        width: 28px;
+        height: 28px;
+      }
+
+      .logo-container {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        padding: 0 var(--space-sm);
+        border-radius: 8px;
+      }
+      .logo-text {
+        font-family: "Google Sans", sans-serif;
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--primary);
+        letter-spacing: -0.5px;
+      }
+
+      .date-controls {
+        display: flex;
+        gap: 0;
+        align-items: center;
+        background: var(--surface-variant);
+        border-radius: 24px;
+        padding: 4px;
+        position: relative;
+      }
+      .date-controls button {
+        margin: 0;
+      }
+      .date-controls .btn-arrow {
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+      }
+      .date-controls .btn-hoy {
+        border: none;
+        border-radius: 20px;
+        padding: 8px 16px;
+        background: transparent;
+        transition:
+          background 0.2s,
+          box-shadow 0.2s;
+      }
+      .date-controls .btn-hoy:hover {
+        background: var(--hover-bg);
+      }
+      .date-controls .btn-hoy:active {
+        box-shadow: var(--elevation-1);
+      }
+      .date-controls .mes-actual {
+        margin-left: 0;
+        padding: 0 var(--space-md);
+        font-weight: 500;
+        white-space: nowrap;
+        flex: 1;
+      }
+      .btn-hoy {
+        background: transparent;
+        color: var(--text-main);
+        border: 1px solid var(--border-color);
+        padding: 10px 20px;
+        border-radius: 20px;
+        font-weight: 500;
+        font-family: "Google Sans", sans-serif;
+        cursor: pointer;
+        font-size: 16px;
+        transition:
+          background 0.2s,
+          box-shadow 0.2s,
+          border-color 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-hoy:hover:not(:disabled) {
+        background: var(--hover-bg);
+        box-shadow: var(--elevation-1);
+      }
+      .btn-hoy:active:not(:disabled) {
+        box-shadow: var(--elevation-2);
+      }
+      .btn-hoy:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+      .btn-hoy:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .btn-arrow {
+        background: transparent;
+        border: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        color: var(--text-main);
+        font-size: 18px;
+        transition:
+          background 0.2s,
+          box-shadow 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-arrow:hover:not(:disabled) {
+        background: var(--hover-bg);
+        box-shadow: var(--elevation-1);
+      }
+      .btn-arrow:active:not(:disabled) {
+        box-shadow: var(--elevation-2);
+      }
+      .btn-arrow:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+      .btn-arrow:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .mes-actual {
+        font-family: "Google Sans", sans-serif;
+        font-size: 24px;
+        font-weight: 500;
+        color: var(--text-main);
+        text-transform: capitalize;
+        margin-left: var(--space-md);
+        letter-spacing: -0.25px;
+      }
+
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+      }
+
+      /* Dark mode overrides para header */
+      body.dark-mode .date-controls {
+        background: var(--surface-variant);
+      }
+
+      /* View Switcher Pill (Solo Íconos Más Grandes) */
+      .view-switcher {
+        display: flex;
+        background: var(--surface-variant);
+        border: none;
+        border-radius: 24px;
+        overflow: hidden;
+        margin-right: 10px;
+        gap: 2px;
+        padding: 4px;
+      }
+      .view-btn {
+        background: transparent;
+        border: none;
+        padding: 8px 16px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-muted);
+        transition: all 0.2s;
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+        font-weight: 500;
+      }
+      .view-btn.active {
+        background: var(--bg-surface);
+        color: var(--primary);
+        box-shadow: var(--elevation-1);
+      }
+      .view-btn:hover:not(.active) {
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .view-btn:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+      .view-btn svg {
+        fill: currentColor;
+        width: 24px;
+        height: 24px;
+        margin-right: 4px;
+      }
+
+      body.dark-mode .view-switcher {
+        background: var(--surface-variant);
+      }
+      body.dark-mode .view-btn:hover:not(.active) {
+        background: rgba(255, 255, 255, 0.08);
+      }
+      body.dark-mode .view-btn.active {
+        background: var(--bg-surface);
+        color: var(--primary);
+      }
+
+      .btn-icon {
+        background: transparent;
+        border: none;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          box-shadow 0.2s;
+        color: var(--text-main);
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-icon:hover:not(:disabled) {
+        background: var(--hover-bg);
+        box-shadow: var(--elevation-1);
+      }
+      .btn-icon:active:not(:disabled) {
+        box-shadow: var(--elevation-2);
+      }
+      .btn-icon:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+      .btn-icon:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .btn-icon svg {
+        fill: currentColor;
+        width: 26px;
+        height: 26px;
+      }
+
+      /* ========================================================= */
+      /* APP BODY (SIDEBAR + MAIN CONTENT COMPARTMENT)             */
+      /* ========================================================= */
+      .app-body {
+        display: flex;
+        height: calc(100vh - 72px);
+        background: var(--bg-body);
+        overflow: hidden;
+      }
+
+      /* SIDEBAR */
+      .sidebar {
+        width: 260px;
+        flex-shrink: 0;
+        background: var(--bg-body);
+        height: 100%;
+        transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        overflow-x: hidden;
+        border-right: none;
+        box-shadow: none;
+      }
+      .sidebar::-webkit-scrollbar {
+        display: none; /* Oculta scrollbar vertical para look limpio */
+      }
+      .sidebar.closed {
+        margin-left: -260px;
+      }
+
+      /* MINI CALENDARIO EN SIDEBAR - OPTIMIZADO */
+      .mini-calendar-wrapper {
+        padding: var(--space-md);
+        border-bottom: none;
+        transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .mc-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: "Google Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text-main);
+        margin-bottom: var(--space-md);
+        text-transform: capitalize;
+      }
+      .mc-nav {
+        display: flex;
+        gap: var(--space-xs);
+      }
+      .mc-nav-btn {
+        background: transparent;
+        border: none;
+        color: var(--text-main);
+        cursor: pointer;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+      .mc-nav-btn:hover:not(:disabled) {
+        background: var(--hover-bg);
+      }
+      .mc-nav-btn:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+      .mc-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 4px;
+        text-align: center;
+      }
+      .mc-day-name {
+        font-size: 11px;
+        color: var(--text-muted);
+        font-weight: 500;
+        padding-bottom: var(--space-sm);
+      }
+      .mc-day {
+        width: 28px;
+        height: 28px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        color: var(--text-main);
+        border-radius: 50%;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          box-shadow 0.2s;
+        position: relative;
+        overflow: hidden;
+        font-weight: 500;
+      }
+      .mc-day:hover:not(.active):not(.empty) {
+        background: var(--hover-bg);
+      }
+      .mc-day:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+      .mc-day.empty {
+        cursor: default;
+      }
+      .mc-day.hoy {
+        color: var(--primary);
+        font-weight: 600;
+        background: var(--primary-alpha-12);
+      }
+      .mc-day.active {
+        background: var(--primary);
+        color: var(--bg-surface);
+        font-weight: 600;
+        box-shadow: var(--elevation-1);
+      }
+      .mc-day.active.hoy {
+        background: var(--primary);
+        color: var(--bg-surface);
+      }
+
+      /* MENU ITEMS */
+      .sidebar-menu {
+        padding: 12px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .menu-item {
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+        padding: 12px var(--space-lg);
+        margin-right: var(--space-md);
+        border-radius: 0 24px 24px 0;
+        color: var(--text-main);
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 500;
+        transition:
+          background 0.2s,
+          box-shadow 0.2s;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+      .menu-item:hover:not(.active) {
+        background: var(--hover-bg);
+      }
+      .menu-item:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: -2px;
+      }
+      .menu-item .material-symbols-outlined {
+        color: var(--text-muted);
+        transition: color 0.2s;
+        font-size: 24px;
+      }
+      .menu-item:hover .material-symbols-outlined {
+        color: var(--text-main);
+      }
+      .menu-item.active {
+        background: var(--btn-active-bg);
+        color: var(--btn-active-txt);
+        box-shadow: var(--elevation-1);
+      }
+      .menu-item.active .material-symbols-outlined {
+        color: var(--primary);
+        font-variation-settings: "FILL" 1;
+      }
+      .menu-divider {
+        height: 1px;
+        background: var(--border-color);
+        margin: 12px 0;
+      }
+
+      /* SIDEBAR IMPROVED STYLES & TRANSITIONS */
+      .sidebar-menu {
+        padding: var(--space-sm) 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+        transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .sidebar.closed .sidebar-menu {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .sidebar.closed .mini-calendar-wrapper {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      /* MAIN WRAPPER (SIMETRÍA PERFECTA) */
+      .main-wrapper {
+        position: relative;
+        flex-grow: 1;
+        margin: var(--space-lg);
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg-surface);
+        border-radius: 24px;
+        border: none;
+        box-shadow: var(--elevation-2);
+        overflow: hidden; /* Clave para el border-radius */
+      }
+      .loading-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 500;
+        pointer-events: all;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: var(--loading-overlay-bg);
+        backdrop-filter: blur(2px);
+      }
+      .loading-overlay.hidden {
+        display: none;
+      }
+      .loading-spinner {
+        width: 54px;
+        height: 54px;
+        border: 4px solid rgba(255, 255, 255, 0.1);
+        border-top-color: var(--loading-spinner-color);
+        border-radius: 50%;
+        animation: spin 1.2s linear infinite;
+      }
+      body.dark-mode .loading-spinner {
+        border-color: var(--primary-alpha-12);
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ========================================================= */
+      /* VISTA 1: TAPE CHART (GANTT) - Cero Excel                  */
+      /* ========================================================= */
+      .gantt-container {
+        height: 100%;
+        display: flex;
+        overflow: hidden;
+        position: relative;
+        background: transparent;
+        min-width: 0;
+      }
+      .rooms-column {
+        width: 160px;
+        min-width: 160px;
+        flex-shrink: 0;
+        background: var(--bg-surface);
+        border-right: 1px solid var(--border-color);
+        overflow: hidden;
+      }
+      .timeline {
+        flex: 1 1 auto;
+        min-width: 0;
+        height: 100%;
+        overflow: auto;
+      }
+
+      /* Headers Pegajosos (Adiós Excel, Hola Google) */
+      .room-header {
+        height: 70px !important;
+        min-height: 70px !important;
+        background: var(--bg-surface);
+        position: sticky;
+        top: 0;
+        z-index: 105;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .dates-row {
+        display: flex;
+        height: auto !important;
+        min-height: 70px !important;
+        background: var(--bg-surface);
+        position: sticky;
+        top: 0;
+        z-index: 104;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .dates-row .date-cell {
+        flex: 0 0 auto;
+        min-width: 120px;
+        border-right: none;
+        border-left: none;
+      }
+      .dates-row .date-cell .date-name {
+        font-size: 13px;
+      }
+      .dates-row .date-cell .date-day {
+        width: 44px;
+        height: 44px;
+        font-size: 26px;
+        border-radius: 50%;
+        margin-top: -4px;
+      }
+      .dates-row .date-cell .date-day.hoy {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        margin-top: -4px;
+      }
+
+      .grid-row {
+        display: flex;
+        height: 56px !important;
+        min-height: 56px !important;
+        border-bottom: 1px solid var(--border-color);
+        position: relative;
+      }
+      .grid-cell {
+        flex: 0 0 120px;
+        min-width: 120px;
+        max-width: 120px;
+        border-right: 1px solid var(--border-color);
+        height: 100%;
+        transition:
+          background 0.2s,
+          box-shadow 0.2s;
+      }
+      .grid-cell:hover {
+        background-color: var(--primary-alpha-4);
+      }
+      .grid-cell:last-child {
+        border-right: none;
+      }
+      .grid-cell.hoy {
+        background-color: var(--primary-alpha-8);
+      }
+
+      /* Celda de Habitación con Fondo Dinámico */
+      .room-cell {
+        height: 56px !important;
+        min-height: 56px !important;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: var(--space-sm);
+        padding: 8px var(--space-md);
+        border-radius: 0;
+        background-color: transparent;
+        transition: background 0.2s;
+      }
+      .room-cell:hover {
+        transform: none;
+        background-color: var(--primary-alpha-4);
+      }
+      .room-numero {
+        width: auto;
+        min-width: auto;
+        height: auto;
+        min-height: auto;
+        border-radius: 0;
+        background-color: transparent;
+        color: inherit;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1;
+        font-family: "Google Sans", sans-serif;
+        padding: 0;
+      }
+      .room-tipo {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: inherit;
+        opacity: 0.9;
+        padding: 0;
+        border-radius: 0;
+        background: transparent;
+      }
+
+      .timeline {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        position: relative;
+        min-width: 0;
+      }
+
+      /* Fechas (Flexbox y Separadas del Techo) */
+      .date-cell {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 8px;
+        height: 100%;
+        border-right: none !important;
+      }
+      .date-name {
+        font-size: 12px;
+        font-weight: 500;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 6px;
+      }
+      .date-day {
+        font-size: 24px;
+        font-weight: 400;
+        color: var(--text-main);
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px;
+        min-height: 44px;
+        border-radius: 50% !important;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Google Sans", sans-serif;
+        transition: background 0.2s;
+        line-height: 44px;
+      }
+      .date-day.hoy {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px;
+        min-height: 44px;
+        border-radius: 50% !important;
+        background-color: var(--primary);
+        color: var(--bg-surface);
+      }
+
+      /* Cuadrícula */
+      .grid-row {
+        display: flex;
+        height: 56px !important;
+        min-height: 56px !important;
+        border-bottom: 1px solid var(--border-color);
+        position: relative;
+      }
+      .grid-cell {
+        flex: 0 0 auto;
+        border-right: 1px solid var(--border-color);
+        height: 100%;
+        transition: background 0.2s;
+      }
+      .grid-cell:last-child {
+        border-right: none;
+      }
+      .grid-cell.hoy {
+        background-color: var(--primary-alpha-4);
+      }
+
+      /* Bloques de Reservas */
+      .reserva-block {
+        position: absolute;
+        height: 40px;
+        top: 8px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        padding: 0 16px;
+        font-size: 13px;
+        color: var(--bg-surface);
+        overflow: hidden;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: var(--elevation-1);
+      }
+      .reserva-block:hover {
+        transform: translateY(-2px);
+        z-index: 5;
+        box-shadow: var(--elevation-2);
+        filter: brightness(1.1);
+      }
+      .reserva-texto {
+        font-weight: 500;
+        font-family: "Google Sans", sans-serif;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        width: 100%;
+        letter-spacing: 0.2px;
+      }
+
+      .estado-en-casa {
+        background-color: var(--primary);
+        color: var(--bg-surface);
+      }
+      .estado-pendiente {
+        background-color: var(--outline);
+        color: #ffffff;
+      }
+      .estado-salida {
+        background-color: var(--error);
+        color: #ffffff;
+      }
+
+      /* ========================================================= */
+      /* VISTA 2: RACK VISUAL DE HABITACIONES */
+      /* ========================================================= */
+      /* VISTA 2: RACK VISUAL DE HABITACIONES */
+      /* ========================================================= */
+      .rack-container {
+        display: none;
+        flex-direction: column;
+        gap: var(--space-md);
+        overflow: auto;
+        height: 100%;
+        padding: var(--space-lg);
+        background: transparent;
+      }
+      .rack-row {
+        display: flex;
+        gap: var(--space-md);
+        min-width: max-content;
+        justify-content: center;
+      }
+      .room-pair {
+        display: flex;
+        gap: var(--space-sm);
+      }
+      .rack-room {
+        width: 96px;
+        height: 96px;
+        border-radius: 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: var(--space-sm);
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: var(--elevation-1);
+        position: relative;
+        overflow: hidden;
+      }
+      .rack-room:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--elevation-3);
+      }
+      .rack-room.empty {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        pointer-events: none;
+      }
+      .rack-room .room-numero {
+        font-size: 24px;
+        font-weight: 500;
+        margin-bottom: 4px;
+        line-height: 1;
+        font-family: "Google Sans", sans-serif;
+        letter-spacing: -0.5px;
+      }
+      .rack-room .room-tipo {
+        font-size: 10px;
+        text-transform: uppercase;
+        font-weight: 600;
+        opacity: 0.9;
+        letter-spacing: 0.5px;
+        text-align: center;
+      }
+
+      /* ========================================================= */
+      .stats-view {
+        display: none;
+        flex-direction: column;
+        gap: var(--space-lg);
+        overflow: auto;
+        height: 100%;
+        padding: var(--space-lg);
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: var(--space-lg);
+      }
+
+      .card {
+        background: var(--bg-surface);
+        border-radius: 16px;
+        border: 1px solid var(--border-color);
+        padding: var(--space-lg);
+        display: flex;
+        flex-direction: column;
+        box-shadow: var(--elevation-1);
+        transition:
+          box-shadow 0.2s,
+          transform 0.2s;
+      }
+      .card:hover {
+        box-shadow: var(--elevation-2);
+        transform: translateY(-2px);
+      }
+      .card-title {
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--text-main);
+        margin-bottom: var(--space-md);
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        font-family: "Google Sans", sans-serif;
+      }
+      .card-title .material-symbols-outlined {
+        color: var(--text-muted);
+        font-size: 20px;
+      }
+
+      .kpi-container {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-md);
+      }
+      .kpi-box {
+        flex: 1;
+        background: var(--surface-variant);
+        padding: var(--space-md);
+        border-radius: 12px;
+        text-align: center;
+        border: none;
+        box-shadow: var(--elevation-1);
+        transition: box-shadow 0.2s;
+      }
+      .kpi-box:hover {
+        box-shadow: var(--elevation-2);
+      }
+      .kpi-value {
+        font-size: 32px;
+        font-weight: 400;
+        color: var(--primary);
+        margin-bottom: var(--space-sm);
+        font-family: "Google Sans", sans-serif;
+      }
+      .kpi-label {
+        font-size: 12px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+      }
+
+      .table-container {
+        overflow: hidden;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        background: var(--bg-surface);
+        box-shadow: var(--elevation-1);
+      }
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        text-align: center;
+      }
+      .data-table th {
+        background: var(--bg-body);
+        color: var(--text-muted);
+        padding: 14px;
+        font-weight: 500;
+        border-bottom: 1px solid var(--border-color);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .data-table td {
+        padding: 14px 10px;
+        border-bottom: 1px solid var(--border-color);
+        color: var(--text-main);
+      }
+      .data-table tr:hover {
+        background: var(--hover-bg);
+      }
+      .data-table tr.total-row {
+        font-weight: 700;
+        background: var(--bg-body);
+        color: var(--primary);
+      }
+      .data-table tr.total-row td {
+        border-top: 2px solid var(--border-color);
+        border-bottom: none;
+      }
+
+      .fb-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: var(--space-md);
+        text-align: center;
+      }
+      .fb-item {
+        padding: var(--space-md);
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        background: var(--surface-variant);
+        box-shadow: var(--elevation-1);
+        transition: box-shadow 0.2s;
+      }
+      .fb-item:hover {
+        box-shadow: var(--elevation-2);
+      }
+      .fb-icon {
+        font-size: 24px;
+        margin-bottom: var(--space-sm);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .fb-icon .material-symbols-outlined {
+        font-size: 28px;
+        color: var(--primary);
+        font-variation-settings:
+          "FILL" 1,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      .fb-number {
+        font-size: 28px;
+        font-weight: 400;
+        color: var(--text-main);
+        font-family: "Google Sans", sans-serif;
+      }
+      .fb-label {
+        font-size: 12px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        margin-top: 4px;
+        font-weight: 500;
+      }
+      .chart-container {
+        position: relative;
+        height: 200px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding-top: 10px;
+      }
+
+      /* ========================================================= */
+      /* VISTA 4: LISTA DE RESERVAS Y BUSCADOR                     */
+      /* ========================================================= */
+      .reservas-view {
+        display: none;
+        flex-direction: column;
+        gap: 15px;
+        padding: 24px;
+        overflow: hidden;
+        height: 100%;
+      }
+      .search-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        flex-shrink: 0;
+        flex-wrap: wrap;
+        gap: var(--space-md);
+      }
+      .search-box {
+        width: 100%;
+        max-width: 400px;
+        padding: 14px 24px;
+        border-radius: 28px;
+        border: 1px solid var(--border-color);
+        background: var(--surface-variant);
+        color: var(--text-main);
+        font-size: 14px;
+        transition: all 0.2s;
+        outline: none;
+      }
+      .search-box:focus {
+        border-color: transparent;
+        box-shadow: 0 0 0 2px var(--primary);
+        background: var(--bg-surface);
+      }
+      .reservas-view .table-container {
+        overflow-y: auto;
+        height: 100%;
+      }
+
+      .status-pill {
+        padding: 6px 10px;
+        border-radius: 12px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--bg-surface);
+        letter-spacing: 0.5px;
+      }
+      .notas-reserva {
+        font-size: 12px;
+        color: var(--text-muted);
+        font-style: italic;
+        display: block;
+        margin-top: 6px;
+      }
+
+      /* ========================================================= */
+      /* RESPONSIVE DESIGN (MEDIA QUERIES)                         */
+      /* ========================================================= */
+      @media (max-width: 1024px) {
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+        .card[style*="grid-column"] {
+          grid-column: span 1 !important;
+        }
+      }
+
+      @media (max-width: 768px) {
+        /* HEADER MOBILE */
+        .global-header {
+          padding: var(--space-sm);
+          gap: var(--space-xs);
+          height: 64px;
+        }
+        .logo-text {
+          display: none;
+        } /* Ocultar texto Callimar, dejar logo */
+        .date-controls .btn-hoy {
+          padding: 6px 12px;
+          font-size: 13px;
+          border-radius: 16px;
+        }
+        .mes-actual {
+          font-size: 16px;
+          margin-left: var(--space-sm);
+        }
+        .view-switcher {
+          display: none;
+        } /* Ocultar en móvil el switcher, o reubicarlo */
+        .btn-arrow {
+          width: 32px;
+          height: 32px;
+          font-size: 14px;
+        }
+        .btn-icon {
+          width: 36px;
+          height: 36px;
+        }
+        .btn-icon svg {
+          width: 22px;
+          height: 22px;
+        }
+        .app-body {
+          height: calc(100vh - 64px);
+        }
+
+        /* SIDEBAR OFF-CANVAS */
+        .sidebar {
+          position: fixed;
+          z-index: 1000;
+          left: 0;
+          top: 64px;
+          bottom: 0;
+          height: calc(100vh - 64px);
+          transform: translateX(-100%);
+          transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          box-shadow: var(--elevation-3);
+          margin-left: 0 !important;
+          border-radius: 0 24px 24px 0;
+        }
+        .sidebar:not(.closed) {
+          transform: translateX(0);
+        }
+        .sidebar.closed {
+          transform: translateX(-100%);
+          margin-left: 0;
+        }
+
+        /* MAIN WRAPPER MOBILE */
+        .main-wrapper {
+          margin: var(--space-sm);
+          border-radius: 16px;
+        }
+
+        /* GANTT MOBILE */
+        .rooms-column {
+          width: 100px;
+          min-width: 100px;
+        }
+        .room-numero {
+          font-size: 14px !important;
+        }
+        .room-tipo {
+          font-size: 10px !important;
+        }
+        .grid-cell {
+          flex: 0 0 80px;
+          min-width: 80px;
+          max-width: 80px;
+        }
+
+        /* STATS MOBILE */
+        .kpi-container {
+          flex-direction: column;
+        }
+        .kpi-box {
+          padding: var(--space-lg) var(--space-md);
+        }
+        .fb-grid {
+          grid-template-columns: 1fr;
+        }
+
+        /* DATA TABLES MOBILE */
+        .data-table th,
+        .data-table td {
+          padding: 10px 6px;
+          font-size: 12px;
+        }
+        .search-container {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .search-box {
+          max-width: 100%;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .header-right {
+          gap: 4px;
+        }
+        .btn-icon {
+          width: 36px;
+          height: 36px;
+        }
+        .btn-icon svg {
+          width: 20px;
+          height: 20px;
+        }
+        .date-controls .mes-actual {
+          display: none;
+        } /* Ocultar mes en header muy pequeño */
+        .date-controls {
+          padding: 2px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="global-header">
+      <div class="header-left">
+        <button
+          class="menu-btn"
+          onclick="toggleSidebar()"
+          title="Menú principal"
+        >
+          <span class="material-symbols-outlined" style="font-size: 28px"
+            >menu</span
+          >
+        </button>
+        <div class="logo-container">
+          <span
+            class="material-symbols-outlined"
+            style="
+              font-size: 32px;
+              color: var(--primary);
+              font-variation-settings: 'FILL' 1;
+            "
+            >domain</span
+          >
+          <span class="logo-text">Callimar</span>
+        </div>
+
+        <div class="date-controls" id="controlesFecha">
+          <button class="btn-hoy" onclick="irAHoy()">Hoy</button>
+          <button
+            class="btn-arrow"
+            onclick="moverFechas(-1)"
+            title="Día anterior"
+          >
+            &#10094;
+          </button>
+          <button
+            class="btn-arrow"
+            onclick="moverFechas(1)"
+            title="Día siguiente"
+          >
+            &#10095;
+          </button>
+          <span id="mesActualTitle" class="mes-actual">...</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+
+        <button class="btn-icon" id="btnUploadLlegadas" onclick="document.getElementById('inputLlegadas').click()" title="Cargar Reporte de Llegadas" style="display: flex;">
+          <span class="material-symbols-outlined" style="font-size: 26px; color: var(--primary);">person_add</span>
+        </button>
+        <input type="file" id="inputLlegadas" accept=".pdf" style="display: none" onchange="procesarPDFLlegadas(this)" multiple />
+
+        <button class="btn-icon" id="btnUploadInHouse" onclick="document.getElementById('inputInHouse').click()" title="Cargar Reporte In-House" style="display: flex;">
+          <span class="material-symbols-outlined" style="font-size: 26px; color: var(--primary);">hotel</span>
+        </button>
+        <input type="file" id="inputInHouse" accept=".pdf" style="display: none" onchange="procesarPDFInHouse(this)" multiple />
+
+        <button class="btn-icon" id="btnUploadAma" onclick="document.getElementById('inputAma').click()" title="Actualizar Estatus (Ama de Llaves)" style="display: flex;">
+          <span class="material-symbols-outlined" style="font-size: 26px; color: var(--primary);">cleaning_services</span>
+        </button>
+        <input type="file" id="inputAma" accept=".pdf" style="display: none" onchange="procesarPDFAma(this)" multiple />
+
+        <div class="view-switcher" id="switcherTapeRack">
+          <button
+            id="btnTape"
+            class="view-btn active"
+            onclick="cambiarVistaSecundaria('tape')"
+            title="Gráfica"
+          >
+            <span
+              class="material-symbols-outlined"
+              style="font-size: 24px; margin-right: 4px"
+              >view_timeline</span
+            >
+          </button>
+          <button
+            id="btnRack"
+            class="view-btn"
+            onclick="cambiarVistaSecundaria('rack')"
+            title="Rack"
+          >
+            <span
+              class="material-symbols-outlined"
+              style="font-size: 24px; margin-right: 4px"
+              >grid_view</span
+            >
+          </button>
+        </div>
+
+        
+
+        <div
+          id="loading"
+          style="font-size: 14px; font-weight: 500; color: var(--primary)"
+        ></div>
+
+        <button
+          class="btn-icon"
+          onclick="toggleTheme()"
+          title="Cambiar Tema Dark/Light"
+        >
+          <span
+            id="iconTheme"
+            class="material-symbols-outlined"
+            style="font-size: 26px"
+            >lightbulb</span
+          >
+        </button>
+
+        <button
+          class="btn-icon"
+          onclick="actualizarDatosManualmente()"
+          title="Actualizar Base de Datos"
+        >
+          <span class="material-symbols-outlined" style="font-size: 26px"
+            >sync</span
+          >
+        </button>
+      </div>
+    </div>
+
+    <div class="app-body">
+      <div class="sidebar" id="mainSidebar">
+        <div class="mini-calendar-wrapper">
+          <div class="mc-header">
+            <span id="mcMesTitle">...</span>
+            <div class="mc-nav">
+              <button class="mc-nav-btn" onclick="cambiarMesMiniCalendario(-1)">
+                &#10094;
+              </button>
+              <button class="mc-nav-btn" onclick="cambiarMesMiniCalendario(1)">
+                &#10095;
+              </button>
+            </div>
+          </div>
+          <div class="mc-grid" id="mcGrid"></div>
+        </div>
+
+        <div class="menu-divider"></div>
+
+        <div class="sidebar-menu">
+          <a
+            class="menu-item active"
+            id="navCalendario"
+            onclick="cambiarVista('calendario')"
+          >
+            <span class="material-symbols-outlined">calendar_month</span>
+            Calendario
+          </a>
+          <a
+            class="menu-item"
+            id="navReservas"
+            onclick="cambiarVista('reservas')"
+          >
+            <span class="material-symbols-outlined">contacts</span> Directorio
+          </a>
+          <a class="menu-item" id="navStats" onclick="cambiarVista('stats')">
+            <span class="material-symbols-outlined">analytics</span> Reportes
+          </a>
+          <div class="menu-divider"></div>
+          <a
+            class="menu-item"
+            onclick="document.getElementById('inputPDF').click()"
+            title="Subir PDFs de Callimar"
+          >
+            <span class="material-symbols-outlined">upload_file</span> Importar
+            PDFs
+          </a>
+          <input
+            type="file"
+            id="inputPDF"
+            accept=".pdf"
+            style="display: none"
+            onchange="procesarReportePDF(this)"
+            multiple
+          />
+        </div>
+      </div>
+
+      <div class="main-wrapper">
+        <div id="loadingOverlay" class="loading-overlay hidden">
+          <div class="loading-spinner"></div>
+        </div>
+        <div class="gantt-container" id="ganttContainer">
+          <div class="rooms-column" id="roomsCol"></div>
+          <div class="timeline" id="timelineCont">
+            <div class="dates-row" id="datesRow"></div>
+            <div
+              id="gridContainer"
+              style="display: flex; flex-direction: column; flex-grow: 1"
+            ></div>
+          </div>
+        </div>
+
+        <div class="rack-container" id="rackContainer"></div>
+
+        <div class="stats-view" id="statsContainer">
+          <div class="card">
+            <div class="card-title">
+              <span class="material-symbols-outlined">group</span> Resumen
+              Operativo de la Fecha
+            </div>
+            <div class="kpi-container" id="kpiContainer"></div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="card" style="grid-column: span 2">
+              <div class="card-title">
+                <span class="material-symbols-outlined">bed</span> Estado Físico
+                del Hotel
+              </div>
+              <div class="table-container">
+                <table class="data-table" id="tablaHabitaciones">
+                  <thead>
+                    <tr>
+                      <th>Tipo</th>
+                      <th>Total Hab.</th>
+                      <th>Limpias</th>
+                      <th>Sucias</th>
+                      <th>Ocupadas</th>
+                      <th>Bloqueadas</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <span class="material-symbols-outlined">bar_chart</span>
+                Inventario Global (100%)
+              </div>
+              <div class="chart-container">
+                <canvas id="limpiezaChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="card" style="grid-column: span 2">
+              <div class="card-title">
+                <span class="material-symbols-outlined">groups</span> Flujo de
+                Personas (PAX)
+              </div>
+              <div class="table-container">
+                <table class="data-table" id="tablaMovimientos">
+                  <thead>
+                    <tr>
+                      <th>Movimiento</th>
+                      <th>Adultos</th>
+                      <th>Juniors</th>
+                      <th>Menores</th>
+                      <th>Infantes</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <span class="material-symbols-outlined">restaurant</span>
+                Pronóstico Comedor
+              </div>
+              <div class="fb-grid" id="fbGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reservas-view" id="reservasContainer">
+          <div class="search-container">
+            <h3
+              style="
+                margin: 0;
+                font-weight: 400;
+                font-size: 22px;
+                color: var(--text-main);
+                font-family: &quot;Google Sans&quot;, sans-serif;
+              "
+            >
+              Directorio de Huéspedes
+            </h3>
+            <input
+              type="text"
+              id="searchReserva"
+              class="search-box"
+              placeholder="🔍 Buscar folio, nombre o cuarto..."
+              onkeyup="filtrarReservas()"
+            />
+          </div>
+          <div class="table-container">
+            <table class="data-table" id="tablaListaReservas">
+              <thead>
+                <tr>
+                  <th>Folio</th>
+                  <th style="text-align: left">Huésped / Notas / Tel</th>
+                  <th>Llegada</th>
+                  <th>Salida</th>
+                  <th>Hab / Tipo</th>
+                  <th>Tarifa / C.M.</th>
+                  <th>Empresa / Agencia</th>
+                  <th>Estatus</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+      import {
+        getFirestore,
+        collection,
+        getDocs,
+        doc,
+        setDoc,
+        arrayUnion,
+      } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+      import * as pdfjsLib from "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.min.mjs";
+
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.worker.mjs";
+
+      // ==========================================
+      // CONFIGURACIÓN DE FIREBASE
+      // ==========================================
+      const firebaseConfig = {
+        apiKey: "AIzaSyBCDkaV2Y-AfqLYcfWcEmiGJmHF9jo-n3s",
+        authDomain: "callimar-b7fb8.firebaseapp.com",
+        projectId: "callimar-b7fb8",
+        storageBucket: "callimar-b7fb8.firebasestorage.app",
+        messagingSenderId: "705893182891",
+        appId: "1:705893182891:web:356db8e595f1013137b6ee",
+        measurementId: "G-MH1T581MJ0",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      window.db = db;
+      window.collection = collection;
+      window.getDocs = getDocs;
+      console.log("🔥 Motor Firebase, PDF.js y Material 3 listos en Callimar.");
+
+      // ==========================================
+      // VARIABLES GLOBALES
+      // ==========================================
+      const DIAS_A_MOSTRAR = 7;
+      let datosGlobales = null;
+      let chartInstance = null;
+      let fechaVistaActual = new Date();
+      fechaVistaActual.setHours(0, 0, 0, 0);
+      let fechaMiniCal = new Date(fechaVistaActual);
+      fechaMiniCal.setDate(1);
+
+      let vistaActiva = "calendario";
+      let subVistaActiva = "tape"; // Gantt (Tape) por defecto
+
+      // Matriz que representa la distribución física de habitaciones en el rack
+      const arquitecturaHotel = [
+        [
+          [326, 327],
+          [328, 329],
+          [321, 320],
+          [319, 318],
+          [317, 316],
+          [315, 314],
+          [313, 312],
+          [311, 310],
+          [309, 308],
+        ],
+        [
+          [322, 323],
+          [324, 325],
+          [221, 220],
+          [219, 218],
+          [217, 216],
+          [215, 214],
+          [213, 212],
+          [211, 210],
+          [209, 208],
+        ],
+        [
+          [null, null],
+          [null, null],
+          [122, 121],
+          [120, 119],
+          [118, 117],
+          [116, 115],
+          [114, 113],
+          [112, 111],
+          [110, null],
+        ],
+        [
+          [null, null],
+          [null, null],
+          [599, 600],
+          [601, 602],
+          [603, 604],
+          [605, 606],
+          [607, null],
+          [608, 609],
+        ],
+        [
+          [null, null],
+          [null, null],
+          [null, null],
+          [501, 502],
+          [503, 504],
+          [505, 506],
+          [507, null],
+          [508, 509],
+        ],
+        [
+          [null, null],
+          [null, null],
+          [401, 402],
+          [403, 404],
+          [405, 406],
+          [407, 408],
+          [409, null],
+          [410, 411],
+        ],
+      ];
+
+      /**
+       * CONJUNTO DE HABITACIONES REALES (Extraídas de arquitecturaHotel)
+       * Solo se procesan habitaciones que existen en el rack visual
+       */
+      const habitacionesReales = new Set();
+      
+      function inicializarHabitacionesReales() {
+        arquitecturaHotel.forEach((fila) => {
+          fila.forEach((par) => {
+            if (par[0] !== null && par[0] !== undefined) {
+              habitacionesReales.add(String(par[0]));
+            }
+            if (par[1] !== null && par[1] !== undefined) {
+              habitacionesReales.add(String(par[1]));
+            }
+          });
+        });
+      }
+
+      function esHabitacionValida(numHabitacion) {
+        return habitacionesReales.has(String(numHabitacion).trim());
+      }
+
+      /**
+       * Función para preparar el skeleton de carga
+       * (actualmente el spinner está renderizado en CSS puro)
+       */
+      function crearSkeletonCarga() {
+        const overlay = document.getElementById("loadingOverlay");
+        if (!overlay) return;
+      }
+
+      window.onload = function () {
+        inicializarHabitacionesReales();
+        iniciarTema();
+        crearSkeletonCarga();
+        actualizarDatosManualmente();
+        renderizarMiniCalendario();
+        vincularScrollTablero();
+        initializeInteractiveElements();
+        window.addEventListener("resize", () => {
+          if (subVistaActiva === "tape" && vistaActiva === "calendario")
+            renderizarTablero();
+        });
+      };
+
+      function vincularScrollTablero() {
+        const roomsCol = document.getElementById("roomsCol");
+        const timeline = document.getElementById("timelineCont");
+        if (!roomsCol || !timeline) return;
+        let syncing = false;
+        timeline.addEventListener("scroll", () => {
+          if (syncing) return;
+          syncing = true;
+          roomsCol.scrollTop = timeline.scrollTop;
+          syncing = false;
+        });
+        roomsCol.addEventListener("scroll", () => {
+          if (syncing) return;
+          syncing = true;
+          timeline.scrollTop = roomsCol.scrollTop;
+          syncing = false;
+        });
+      }
+
+      function toggleSidebar() {
+        document.getElementById("mainSidebar").classList.toggle("closed");
+      }
+
+      /* ========================================================= */
+      /* RIPPLE EFFECT - MATERIAL DESIGN 3 INTERACTIVITY           */
+      /* ========================================================= */
+      function initRippleEffects() {
+        const rippleElements = document.querySelectorAll(".ripple");
+        rippleElements.forEach((elem) => {
+          elem.addEventListener("click", function (e) {
+            if (e.target.closest(".ripple") !== elem) return;
+            const ripple =
+              elem.querySelector("::before") || document.createElement("span");
+            const rect = elem.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+          });
+        });
+      }
+
+      /* Agregar ripple a botones automáticamente */
+      function initializeInteractiveElements() {
+        const buttons = document.querySelectorAll(
+          ".btn-icon, .btn-hoy, .btn-arrow, .menu-btn, .view-btn, .mc-nav-btn, .mc-day",
+        );
+        buttons.forEach((btn) => {
+          if (!btn.classList.contains("ripple")) {
+            btn.classList.add("ripple");
+          }
+        });
+        initRippleEffects();
+      }
+
+      // Función mágica para limpiar el "De" del mes
+      function formatoMesLimpio(fecha) {
+        let str = fecha.toLocaleDateString("es-MX", {
+          month: "long",
+          year: "numeric",
+        });
+        return str.replace(" de ", " ");
+      }
+
+      function iniciarTema() {
+        const guardado = localStorage.getItem("pms_theme");
+        if (
+          guardado === "dark" ||
+          (!guardado &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          document.body.classList.add("dark-mode");
+          actualizarIconoTema(true);
+        } else {
+          actualizarIconoTema(false);
+        }
+      }
+
+      function toggleTheme() {
+        const isDark = document.body.classList.toggle("dark-mode");
+        localStorage.setItem("pms_theme", isDark ? "dark" : "light");
+        actualizarIconoTema(isDark);
+        if (vistaActiva === "stats") calcularEstadisticas();
+      }
+
+      function actualizarIconoTema(isDark) {
+        const icon = document.getElementById("iconTheme");
+        if (isDark) {
+          // Foco Prendido (Para volver a Light Mode)
+          icon.innerText = "light_mode";
+          icon.style.fontVariationSettings = "'FILL' 1";
+        } else {
+          // Foco Apagado (Para volver a Dark Mode)
+          icon.innerText = "dark_mode";
+          icon.style.fontVariationSettings = "'FILL' 0";
+        }
+      }
+
+      /**
+       * Renderiza el mini calendario en el sidebar.
+       * Se optimiza utilizando concatenación de strings antes de inyectar en el DOM.
+       */
+      function renderizarMiniCalendario() {
+        const grid = document.getElementById("mcGrid");
+        document.getElementById("mcMesTitle").innerText =
+          formatoMesLimpio(fechaMiniCal);
+
+        let htmlGrid = `<div class="mc-day-name">D</div><div class="mc-day-name">L</div><div class="mc-day-name">M</div><div class="mc-day-name">X</div><div class="mc-day-name">J</div><div class="mc-day-name">V</div><div class="mc-day-name">S</div>`;
+
+        const year = fechaMiniCal.getFullYear();
+        const month = fechaMiniCal.getMonth();
+        const primerDia = new Date(year, month, 1).getDay();
+        const diasEnMes = new Date(year, month + 1, 0).getDate();
+        const hoyReal = new Date();
+        hoyReal.setHours(0, 0, 0, 0);
+
+        // Espacios vacíos antes del primer día del mes
+        for (let i = 0; i < primerDia; i++) {
+          htmlGrid += `<div class="mc-day empty"></div>`;
+        }
+        // Días del mes
+        for (let i = 1; i <= diasEnMes; i++) {
+          const fechaIterada = new Date(year, month, i);
+          let clases = "mc-day";
+          if (fechaIterada.getTime() === hoyReal.getTime()) clases += " hoy";
+          if (fechaIterada.getTime() === fechaVistaActual.getTime())
+            clases += " active";
+          htmlGrid += `<div class="${clases}" onclick="seleccionarDia(${year}, ${month}, ${i})">${i}</div>`;
+        }
+
+        grid.innerHTML = htmlGrid;
+      }
+      function cambiarMesMiniCalendario(offset) {
+        fechaMiniCal.setMonth(fechaMiniCal.getMonth() + offset);
+        renderizarMiniCalendario();
+      }
+      function seleccionarDia(y, m, d) {
+        fechaVistaActual = new Date(y, m, d);
+        fechaVistaActual.setHours(0, 0, 0, 0);
+        renderizarMiniCalendario();
+        document.getElementById("mesActualTitle").innerText =
+          formatoMesLimpio(fechaVistaActual);
+        if (vistaActiva === "calendario" && subVistaActiva === "tape")
+          renderizarTablero();
+        if (vistaActiva === "stats") calcularEstadisticas();
+      }
+
+      function mostrarOverlayCarga() {
+        crearSkeletonCarga();
+        document.getElementById("loadingOverlay").classList.remove("hidden");
+        const loadingLabel = document.getElementById("loading");
+        if (loadingLabel) loadingLabel.innerText = "";
+      }
+      function ocultarOverlayCarga() {
+        document.getElementById("loadingOverlay").classList.add("hidden");
+        const loadingLabel = document.getElementById("loading");
+        if (loadingLabel) loadingLabel.innerText = "";
+      }
+
+      async function actualizarDatosManualmente() {
+        mostrarOverlayCarga();
+        try {
+          const habSnapshot = await getDocs(collection(db, "habitaciones"));
+          const resSnapshot = await getDocs(collection(db, "reservaciones"));
+          const habitacionesFire = [];
+          habSnapshot.forEach((doc) => habitacionesFire.push(doc.data()));
+          const reservasFire = [];
+          resSnapshot.forEach((doc) => reservasFire.push(doc.data()));
+          recibirDatos({
+            habitaciones: habitacionesFire,
+            reservas: reservasFire,
+          });
+        } catch (error) {
+          document.getElementById("loading").innerText = "Error BD";
+          ocultarOverlayCarga();
+        }
+      }
+
+      function recibirDatos(datos) {
+        ocultarOverlayCarga();
+        datosGlobales = datos;
+        renderizarTablero();
+        renderizarRack();
+        if (vistaActiva === "stats") calcularEstadisticas();
+        if (vistaActiva === "reservas") renderizarTablaReservas();
+      }
+
+      function cambiarVistaSecundaria(subVista) {
+        subVistaActiva = subVista;
+        document.getElementById("btnTape").classList.remove("active");
+        document.getElementById("btnRack").classList.remove("active");
+        document.getElementById("ganttContainer").style.display = "none";
+        document.getElementById("rackContainer").style.display = "none";
+
+        if (subVista === "tape") {
+          document.getElementById("btnTape").classList.add("active");
+          document.getElementById("ganttContainer").style.display = "flex";
+          setTimeout(renderizarTablero, 10);
+        } else if (subVista === "rack") {
+          document.getElementById("btnRack").classList.add("active");
+          document.getElementById("rackContainer").style.display = "flex";
+        }
+      }
+
+      function cambiarVista(vista) {
+        vistaActiva = vista;
+        ["navCalendario", "navStats", "navReservas"].forEach((id) =>
+          document.getElementById(id)?.classList.remove("active"),
+        );
+        [
+          "ganttContainer",
+          "rackContainer",
+          "statsContainer",
+          "reservasContainer",
+        ].forEach((id) => (document.getElementById(id).style.display = "none"));
+        document.getElementById("switcherTapeRack").style.visibility = "hidden";
+
+        const tituloSuperior = document.getElementById("mesActualTitle");
+
+        if (vista === "calendario") {
+          document.getElementById("navCalendario").classList.add("active");
+          document.getElementById("controlesFecha").style.visibility =
+            "visible";
+          document.getElementById("switcherTapeRack").style.visibility =
+            "visible";
+          tituloSuperior.innerText = formatoMesLimpio(fechaVistaActual);
+          cambiarVistaSecundaria(subVistaActiva); // Restaura Gantt o Rack
+          document.getElementById("btnUploadAma").style.display = "flex";
+          document.getElementById("btnUploadReservas").style.display = "none";
+        } else if (vista === "stats") {
+          document.getElementById("navStats").classList.add("active");
+          document.getElementById("statsContainer").style.display = "flex";
+          document.getElementById("controlesFecha").style.visibility =
+            "visible";
+          tituloSuperior.innerText = formatoMesLimpio(fechaVistaActual);
+          calcularEstadisticas();
+          document.getElementById("btnUploadAma").style.display = "none";
+          document.getElementById("btnUploadReservas").style.display = "none";
+        } else if (vista === "reservas") {
+          document.getElementById("navReservas").classList.add("active");
+          document.getElementById("reservasContainer").style.display = "flex";
+          document.getElementById("controlesFecha").style.visibility = "hidden";
+          tituloSuperior.innerText = "Base de Datos";
+          renderizarTablaReservas();
+          document.getElementById("btnUploadAma").style.display = "none";
+          document.getElementById("btnUploadReservas").style.display = "flex";
+        }
+      }
+
+      function moverFechas(dias) {
+        if (!datosGlobales) return;
+        fechaVistaActual.setDate(fechaVistaActual.getDate() + dias);
+        fechaMiniCal = new Date(fechaVistaActual);
+        fechaMiniCal.setDate(1);
+        renderizarMiniCalendario();
+        document.getElementById("mesActualTitle").innerText =
+          formatoMesLimpio(fechaVistaActual);
+        if (vistaActiva === "calendario" && subVistaActiva === "tape")
+          renderizarTablero();
+        if (vistaActiva === "stats") calcularEstadisticas();
+      }
+
+      function irAHoy() {
+        if (!datosGlobales) return;
+        fechaVistaActual = new Date();
+        fechaVistaActual.setHours(0, 0, 0, 0);
+        fechaMiniCal = new Date(fechaVistaActual);
+        fechaMiniCal.setDate(1);
+        renderizarMiniCalendario();
+        document.getElementById("mesActualTitle").innerText =
+          formatoMesLimpio(fechaVistaActual);
+        if (vistaActiva === "calendario" && subVistaActiva === "tape")
+          renderizarTablero();
+        if (vistaActiva === "stats") calcularEstadisticas();
+      }
+
+      function calcularEstadisticas() {
+        if (!datosGlobales) return;
+        const hoyParaStats = new Date(fechaVistaActual);
+        let resumenTipos = {};
+        let totales = {
+          cuartos: 0,
+          limpias: 0,
+          sucias: 0,
+          bloqueadas: 0,
+          ocupadas: 0,
+        };
+
+        datosGlobales.habitaciones.forEach((hab) => {
+          const tipo = (hab.tipo || "").trim() || "Sin Asignar";
+          const situacion = String(hab.situacion || "").toUpperCase();
+          if (!resumenTipos[tipo])
+            resumenTipos[tipo] = {
+              cuartos: 0,
+              limpias: 0,
+              sucias: 0,
+              bloqueadas: 0,
+              ocupadas: 0,
+            };
+          resumenTipos[tipo].cuartos++;
+          totales.cuartos++;
+
+          // CIRUGÍA BUG "VACIA SUCIA"
+          if (situacion.includes("SUCIA") || situacion === "VS") {
+            resumenTipos[tipo].sucias++;
+            totales.sucias++;
+          } else if (
+            situacion.includes("LIMPIA") ||
+            (situacion.includes("VACIA") && !situacion.includes("SUCIA")) ||
+            situacion === "VL"
+          ) {
+            resumenTipos[tipo].limpias++;
+            totales.limpias++;
+          } else if (
+            situacion.includes("BLOQ") ||
+            situacion.includes("MANT") ||
+            situacion.includes("FUERA")
+          ) {
+            resumenTipos[tipo].bloqueadas++;
+            totales.bloqueadas++;
+          } else if (
+            situacion.includes("OCUPA") ||
+            situacion.includes("CASA")
+          ) {
+            resumenTipos[tipo].ocupadas++;
+            totales.ocupadas++;
+          }
+        });
+
+        let pax = {
+          inicio: { ad: 0, jr: 0, mn: 0, in: 0 },
+          llegDesayuno: { ad: 0, jr: 0, mn: 0, in: 0 },
+          llegNormal: { ad: 0, jr: 0, mn: 0, in: 0 },
+          salidas: { ad: 0, jr: 0, mn: 0, in: 0 },
+        };
+        let ocupacionActiva = 0;
+        let cuartosLlegada = 0;
+        let cuartosSalida = 0;
+
+        datosGlobales.reservas.forEach((res) => {
+          const fIN = parsearFechaSheets(res.entrada);
+          const fOUT = parsearFechaSheets(res.salida);
+          if (!fIN || !fOUT) return;
+          fIN.setHours(0, 0, 0, 0);
+          fOUT.setHours(0, 0, 0, 0);
+
+          if (fIN.getTime() === hoyParaStats.getTime()) cuartosLlegada++;
+          if (fOUT.getTime() === hoyParaStats.getTime()) cuartosSalida++;
+          if (fIN <= hoyParaStats && fOUT > hoyParaStats) ocupacionActiva++;
+
+          const ad = parseInt(res.ad) || 0;
+          const jr = parseInt(res.jr) || 0;
+          const mn = parseInt(res.mn) || 0;
+          const inf = parseInt(res.in) || 0;
+          const isInicio = fIN < hoyParaStats && fOUT > hoyParaStats;
+          const isSalida = fOUT.getTime() === hoyParaStats.getTime();
+          const isLlegada = fIN.getTime() === hoyParaStats.getTime();
+
+          if (isInicio) {
+            pax.inicio.ad += ad;
+            pax.inicio.jr += jr;
+            pax.inicio.mn += mn;
+            pax.inicio.in += inf;
+          }
+          if (isSalida) {
+            pax.salidas.ad += ad;
+            pax.salidas.jr += jr;
+            pax.salidas.mn += mn;
+            pax.salidas.in += inf;
+          }
+          if (isLlegada) {
+            if (res.desayuno) {
+              pax.llegDesayuno.ad += ad;
+              pax.llegDesayuno.jr += jr;
+              pax.llegDesayuno.mn += mn;
+              pax.llegDesayuno.in += inf;
+            } else {
+              pax.llegNormal.ad += ad;
+              pax.llegNormal.jr += jr;
+              pax.llegNormal.mn += mn;
+              pax.llegNormal.in += inf;
+            }
+          }
+        });
+
+        let tbodyHab = document
+          .getElementById("tablaHabitaciones")
+          .querySelector("tbody");
+        let htmlHabitaciones = "";
+
+        // Iteramos sobre los tipos de habitaciones para llenar la tabla
+        for (const [tipo, stats] of Object.entries(resumenTipos)) {
+          if (tipo === "Sin Asignar" && stats.cuartos === 0) continue;
+          htmlHabitaciones += `<tr><td style="font-weight:500;">${tipo}</td><td>${stats.cuartos}</td><td>${stats.limpias || "0"}</td><td>${stats.sucias || "0"}</td><td>${stats.ocupadas || "0"}</td><td>${stats.bloqueadas || "0"}</td></tr>`;
+        }
+        // Fila de totales
+        htmlHabitaciones += `<tr class="total-row"><td>TOTAL</td><td>${totales.cuartos}</td><td>${totales.limpias}</td><td>${totales.sucias}</td><td>${totales.ocupadas}</td><td>${totales.bloqueadas}</td></tr>`;
+
+        tbodyHab.innerHTML = htmlHabitaciones;
+
+        const sum = (o) => o.ad + o.jr + o.mn + o.in;
+        const tAd =
+          pax.inicio.ad +
+          pax.llegDesayuno.ad -
+          pax.salidas.ad +
+          pax.llegNormal.ad;
+        const tJr =
+          pax.inicio.jr +
+          pax.llegDesayuno.jr -
+          pax.salidas.jr +
+          pax.llegNormal.jr;
+        const tMn =
+          pax.inicio.mn +
+          pax.llegDesayuno.mn -
+          pax.salidas.mn +
+          pax.llegNormal.mn;
+        const tIn =
+          pax.inicio.in +
+          pax.llegDesayuno.in -
+          pax.salidas.in +
+          pax.llegNormal.in;
+        document
+          .getElementById("tablaMovimientos")
+          .querySelector("tbody").innerHTML = `
+        <tr><td style="font-weight:500;">Ocupados Previos</td><td>${pax.inicio.ad}</td><td>${pax.inicio.jr}</td><td>${pax.inicio.mn}</td><td>${pax.inicio.in}</td><td style="font-weight:700;">${sum(pax.inicio)}</td></tr>
+        <tr><td style="font-weight:500;">Llegadas con desayuno</td><td>${pax.llegDesayuno.ad}</td><td>${pax.llegDesayuno.jr}</td><td>${pax.llegDesayuno.mn}</td><td>${pax.llegDesayuno.in}</td><td style="font-weight:700; color: var(--color-status-limpia);">+${sum(pax.llegDesayuno)}</td></tr>
+        <tr><td style="font-weight:500;">Salidas de Hoy</td><td>${pax.salidas.ad}</td><td>${pax.salidas.jr}</td><td>${pax.salidas.mn}</td><td>${pax.salidas.in}</td><td style="font-weight:700; color: var(--color-status-bloq);">-${sum(pax.salidas)}</td></tr>
+        <tr><td style="font-weight:500;">Llegadas Normales</td><td>${pax.llegNormal.ad}</td><td>${pax.llegNormal.jr}</td><td>${pax.llegNormal.mn}</td><td>${pax.llegNormal.in}</td><td style="font-weight:700; color: var(--color-status-limpia);">+${sum(pax.llegNormal)}</td></tr>
+        <tr class="total-row"><td>Total a Dormir</td><td>${tAd}</td><td>${tJr}</td><td>${tMn}</td><td>${tIn}</td><td>${tAd + tJr + tMn + tIn}</td></tr>
+      `;
+
+        const paxDesayuno = sum(pax.inicio) + sum(pax.llegDesayuno);
+        const paxComidaCena =
+          paxDesayuno - sum(pax.salidas) + sum(pax.llegNormal);
+        document.getElementById("fbGrid").innerHTML = `
+        <div class="fb-item"><div class="fb-icon"><span class="material-symbols-outlined">coffee</span></div><div class="fb-number">${paxDesayuno}</div><div class="fb-label">Desayuno</div></div>
+        <div class="fb-item"><div class="fb-icon"><span class="material-symbols-outlined">lunch_dining</span></div><div class="fb-number">${paxComidaCena}</div><div class="fb-label">Comida</div></div>
+        <div class="fb-item"><div class="fb-icon"><span class="material-symbols-outlined">dinner_dining</span></div><div class="fb-number">${paxComidaCena}</div><div class="fb-label">Cena</div></div>
+      `;
+
+        const ocupacionPct =
+          totales.cuartos > 0
+            ? Math.round((ocupacionActiva / totales.cuartos) * 100)
+            : 0;
+        document.getElementById("kpiContainer").innerHTML =
+          `<div class="kpi-box"><div class="kpi-value">${ocupacionPct}%</div><div class="kpi-label">Ocupación</div></div><div class="kpi-box"><div class="kpi-value">${cuartosLlegada}</div><div class="kpi-label">Llegadas</div></div><div class="kpi-box"><div class="kpi-value">${cuartosSalida}</div><div class="kpi-label">Salidas</div></div>`;
+
+        const ctx = document.getElementById("limpiezaChart").getContext("2d");
+        const isDark = document.body.classList.contains("dark-mode");
+        const colorTxt = isDark ? "#E8EAED" : "#3C4043";
+        if (chartInstance) chartInstance.destroy();
+
+        chartInstance = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: ["Estado Físico"],
+            datasets: [
+              {
+                label: "Limpias",
+                data: [totales.limpias],
+                backgroundColor: isDark ? "#6DD58C" : "#1EA446",
+                borderRadius: 4,
+              },
+              {
+                label: "Sucias",
+                data: [totales.sucias],
+                backgroundColor: isDark ? "#FDE293" : "#F9AB00",
+                borderRadius: 4,
+              },
+              {
+                label: "Ocupadas",
+                data: [totales.ocupadas],
+                backgroundColor: isDark ? "#A8C7FA" : "#1A73E8",
+                borderRadius: 4,
+              },
+              {
+                label: "Bloqueadas",
+                data: [totales.bloqueadas],
+                backgroundColor: isDark ? "#F2B8B5" : "#D93025",
+                borderRadius: 4,
+              },
+            ],
+          },
+          options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { stacked: true, display: false },
+              y: { stacked: true, display: false },
+            },
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: {
+                  color: colorTxt,
+                  font: { family: "Google Sans" },
+                  boxWidth: 12,
+                  padding: 15,
+                },
+              },
+              tooltip: {
+                callbacks: {
+                  label: function (context) {
+                    return context.dataset.label + ": " + context.raw;
+                  },
+                },
+              },
+            },
+          },
+        });
+      }
+
+      /**
+       * Muestra la tabla con la lista de reservaciones
+       */
+      function renderizarTablaReservas() {
+        const tbody = document.querySelector("#tablaListaReservas tbody");
+        if (!datosGlobales || !datosGlobales.reservas) return;
+
+        const reservasOrdenadas = [...datosGlobales.reservas].sort(
+          (a, b) => new Date(b.entrada) - new Date(a.entrada),
+        );
+
+        let htmlReservas = "";
+        const hoyReal = new Date();
+        hoyReal.setHours(0, 0, 0, 0);
+
+        reservasOrdenadas.forEach((res) => {
+          let txtStatus = res.estado ? res.estado.toUpperCase() : "PENDIENTE";
+          const fOUT = parsearFechaSheets(res.salida);
+
+          if (fOUT && fOUT < hoyReal && txtStatus === "EN CASA") {
+            txtStatus = "CHECK-OUT";
+          }
+
+          const claseStatus = obtenerClaseStatusVibrante(txtStatus);
+          const notasHTML = res.notas
+            ? `<span class="notas-reserva">${res.notas}</span>`
+            : "";
+
+        htmlReservas += `
+          <tr>
+            <td style="font-weight: 500;">${res.reserva}</td>
+            <td style="text-align: left;">
+              ${res.huesped}
+              ${res.tel ? `<br><span style="font-size: 11px; color: var(--primary);">📞 ${res.tel}</span>` : ''}
+              ${notasHTML}
+            </td>
+            <td>${res.entrada}</td>
+            <td>${res.salida}</td>
+            <td>
+              <span style="font-weight: 700; color: var(--primary);">${res.habitacion || "-"}</span><br>
+              <span style="font-size: 11px; color: var(--text-muted);">${res.tipoReserva || "-"}</span>
+            </td>
+            <td>
+              <span style="font-weight: 600; color: var(--color-status-limpia);">${res.tarifa ? '$'+res.tarifa : "-"}</span><br>
+              <span style="font-size: 11px; color: var(--text-muted);">C.M: ${res.cm || "-"}</span>
+            </td>
+            <td>
+              <span style="font-size: 12px; font-weight: 500;">${res.empresa || res.compa || "-"}</span><br>
+              <span style="font-size: 11px; color: var(--text-muted);">👤 ${res.qres || "-"}</span>
+            </td>
+            <td><span class="status-pill ${claseStatus}">${txtStatus}</span></td>
+          </tr>
+        `;
+        });
+
+        tbody.innerHTML = htmlReservas;
+      }
+
+      /**
+       * Filtra las reservas en la tabla según el texto ingresado
+       */
+      function filtrarReservas() {
+        const input = document
+          .getElementById("searchReserva")
+          .value.toLowerCase();
+        const filas = document.querySelectorAll("#tablaListaReservas tbody tr");
+        filas.forEach((fila) => {
+          const textoFila = fila.innerText.toLowerCase();
+          fila.style.display = textoFila.includes(input) ? "" : "none";
+        });
+      }
+
+      function obtenerClaseStatusVibrante(situacion) {
+        const s = String(situacion || "").toUpperCase();
+        if (s.includes("SUCIA") || s === "VS") return "status-sucia";
+        if (
+          s.includes("LIMPIA") ||
+          (s.includes("VACIA") && !s.includes("SUCIA")) ||
+          s === "VL"
+        )
+          return "status-limpia";
+        if (s.includes("OCUPA") || s.includes("CASA")) return "status-ocupa";
+        if (
+          s.includes("BLOQ") ||
+          s.includes("FUERA") ||
+          s.includes("MANT") ||
+          s.includes("OUT")
+        )
+          return "status-bloq";
+        return "status-default";
+      }
+
+      /* --- GANTT (ESTÉTICA CÉLULAS COMPLEJAS COLORIDAS) --- */
+      function renderizarTablero() {
+        if (!datosGlobales || !datosGlobales.habitaciones) return;
+        const roomsCol = document.getElementById("roomsCol");
+        const datesRow = document.getElementById("datesRow");
+        const gridContainer = document.getElementById("gridContainer");
+
+        let htmlRooms = '<div class="room-header"></div>'; // Adiós palabra HABITACION
+        let htmlGrid = "";
+
+        const hoyReal = new Date();
+        hoyReal.setHours(0, 0, 0, 0);
+        let htmlDates = "";
+        for (let i = 0; i < DIAS_A_MOSTRAR; i++) {
+          let fechaCelda = new Date(fechaVistaActual);
+          fechaCelda.setDate(fechaCelda.getDate() + i);
+          let esHoy = fechaCelda.getTime() === hoyReal.getTime();
+          let claseCirculo = esHoy ? "date-day hoy" : "date-day";
+          htmlDates += `<div class="date-cell"><span class="date-name">${fechaCelda.toLocaleDateString("es-MX", { weekday: "short" })}</span><div class="${claseCirculo}">${fechaCelda.getDate()}</div></div>`;
+        }
+        datesRow.innerHTML = htmlDates;
+
+        datosGlobales.habitaciones.forEach((hab) => {
+          const claseStatus = obtenerClaseStatusVibrante(hab.situacion);
+
+          // CIRUGÍA: Fondo completo y texto dinámico
+          const bgStatusColor = `var(--color-${claseStatus})`;
+          const txtColor =
+            claseStatus === "status-sucia"
+              ? "var(--text-main)"
+              : "var(--bg-surface)";
+
+          let tooltipHab = hab.notasBloqueo ? ` title="Motivo: ${hab.notasBloqueo}"` : "";
+
+          htmlRooms += `
+          <div class="room-cell" style="background-color: ${bgStatusColor}; color: ${txtColor};"${tooltipHab}>
+            <div class="room-numero" style="background-color: transparent; color: ${txtColor}; border-radius: 0; width: auto; min-width: auto; height: auto; padding: 0; font-size: 16px; font-weight: 700;">${hab.numero}</div>
+            <div class="room-tipo" style="background: transparent; color: ${txtColor}; border-radius: 0; padding: 0; font-size: 12px; font-weight: 600;">${hab.tipo.toLowerCase()}</div>
+          </div>`;
+
+          let rowCols = "";
+          for (let i = 0; i < DIAS_A_MOSTRAR; i++) {
+            let fechaCelda = new Date(fechaVistaActual);
+            fechaCelda.setDate(fechaCelda.getDate() + i);
+            let extraClass =
+              fechaCelda.getTime() === hoyReal.getTime() ? " hoy" : "";
+            rowCols += `<div class="grid-cell${extraClass}"></div>`;
+          }
+          htmlGrid += `<div class="grid-row" id="row-${hab.numero}">${rowCols}</div>`;
+        });
+
+        roomsCol.innerHTML = htmlRooms;
+        gridContainer.innerHTML = htmlGrid;
+
+        const anchoCelda = Math.max(
+          110,
+          Math.floor(datesRow.clientWidth / DIAS_A_MOSTRAR),
+        );
+        document.querySelectorAll(".date-cell").forEach((cell) => {
+          cell.style.width = `${anchoCelda}px`;
+          cell.style.minWidth = `${anchoCelda}px`;
+          cell.style.maxWidth = `${anchoCelda}px`;
+        });
+        document.querySelectorAll(".grid-row").forEach((row) => {
+          row.style.width = `${anchoCelda * DIAS_A_MOSTRAR}px`;
+          row.querySelectorAll(".grid-cell").forEach((cell) => {
+            cell.style.width = `${anchoCelda}px`;
+            cell.style.minWidth = `${anchoCelda}px`;
+            cell.style.maxWidth = `${anchoCelda}px`;
+          });
+        });
+
+        setTimeout(() => {
+          const celdaEjemplo = document.querySelector(".date-cell");
+          const anchoCelda = celdaEjemplo ? celdaEjemplo.offsetWidth : 120;
+          datosGlobales.reservas.forEach((res) => {
+            try {
+              if (!res.habitacion || res.habitacion === "") return;
+              const filaDestino = document.getElementById(
+                `row-${res.habitacion}`,
+              );
+              if (!filaDestino) return;
+              const fIN = parsearFechaSheets(res.entrada);
+              const fOUT = parsearFechaSheets(res.salida);
+              if (!fIN || !fOUT) return;
+              fIN.setHours(0, 0, 0, 0);
+              fOUT.setHours(0, 0, 0, 0);
+
+              const diffInicioDias = Math.round(
+                (fIN - fechaVistaActual) / (1000 * 60 * 60 * 24),
+              );
+              const nochesReales = Math.round(
+                (fOUT - fIN) / (1000 * 60 * 60 * 24),
+              );
+              if (
+                diffInicioDias + nochesReales <= 0 ||
+                diffInicioDias >= DIAS_A_MOSTRAR
+              )
+                return;
+
+              let posicionX = diffInicioDias * anchoCelda + anchoCelda / 2;
+              let anchoBloque = nochesReales * anchoCelda;
+              if (posicionX < 0) {
+                anchoBloque += posicionX;
+                posicionX = 0;
+              }
+              if (posicionX + anchoBloque > DIAS_A_MOSTRAR * anchoCelda) {
+                anchoBloque = DIAS_A_MOSTRAR * anchoCelda - posicionX;
+              }
+
+              const bloque = document.createElement("div");
+              let claseEstado = "reserva-block";
+              const estadoStr = String(res.estado).toUpperCase();
+              if (estadoStr.includes("EN CASA"))
+                claseEstado = "reserva-block estado-en-casa";
+              else if (estadoStr.includes("PENDIENTE"))
+                claseEstado = "reserva-block estado-pendiente";
+              else if (fOUT.getTime() <= hoyReal.getTime())
+                claseEstado = "reserva-block estado-salida";
+
+              bloque.className = claseEstado;
+              bloque.style.left = `${posicionX + 2}px`;
+              bloque.style.width = `${anchoBloque - 4}px`;
+
+              const notaTooltip = res.notas ? `\nNotas: ${res.notas}` : "";
+              bloque.title = `Reserva: ${res.reserva}\nHuésped: ${res.huesped}\nEntrada: ${formateaMX(fIN)}\nSalida: ${formateaMX(fOUT)}${notaTooltip}`;
+              bloque.innerHTML = `<span class="reserva-texto">${res.huesped}</span>`;
+              filaDestino.appendChild(bloque);
+            } catch (e) {}
+          });
+        }, 50);
+      }
+
+      function renderizarRack() {
+        const container = document.getElementById("rackContainer");
+        container.innerHTML = "";
+        if (!datosGlobales || !datosGlobales.habitaciones) return;
+        try {
+          arquitecturaHotel.forEach((fila) => {
+            const rowDiv = document.createElement("div");
+            rowDiv.className = "rack-row";
+            fila.forEach((par) => {
+              const pairDiv = document.createElement("div");
+              pairDiv.className = "room-pair";
+              par.forEach((num) => {
+                const card = document.createElement("div");
+                if (num === null || num === undefined) {
+                  card.className = "rack-room empty";
+                } else {
+                  card.className = "rack-room";
+                  const info = datosGlobales.habitaciones.find(
+                    (h) => h.numero == num,
+                  );
+                  if (info) {
+                    try {
+                      const claseStatus = obtenerClaseStatusVibrante(
+                        info.situacion,
+                      );
+                      const bgStatusColor = `var(--color-${claseStatus})`;
+                      const txtColor =
+                        claseStatus === "status-sucia"
+                          ? "var(--text-main)"
+                          : "var(--bg-surface)";
+
+                      card.style.backgroundColor = bgStatusColor;
+                      card.style.color = txtColor;
+                      card.style.border = "none";
+                      if (info.notasBloqueo) {
+                        card.title = `Motivo: ${info.notasBloqueo}`;
+                      }
+
+                      card.innerHTML = `<div class="room-numero" style="color: inherit;">${info.numero}</div><div class="room-tipo" style="font-size:10px; font-weight:500;">${info.tipo}</div>`;
+                    } catch (errHab) {
+                      card.innerHTML = `<div class="room-numero">${num}</div><div style="font-size:8px; color:red;">Err</div>`;
+                    }
+                  } else {
+                    card.innerHTML = `<div class="room-numero">${num}</div><div style="font-size:8px;">Sin Info</div>`;
+                  }
+                }
+                pairDiv.appendChild(card);
+              });
+              rowDiv.appendChild(pairDiv);
+            });
+            container.appendChild(rowDiv);
+          });
+        } catch (errFila) {
+          console.error("Error Rack:", errFila);
+        }
+      }
+
+      function parsearFechaSheets(fechaStr) {
+        if (!fechaStr) return null;
+        let p = String(fechaStr).split(/[T\/\-]/);
+        if (p.length >= 3) {
+          if (p[0].length === 4)
+            return new Date(parseInt(p[0]), parseInt(p[1]) - 1, parseInt(p[2]));
+          else if (p[2].length >= 2) {
+            let anio = p[2].length === 2 ? "20" + p[2] : p[2];
+            return new Date(parseInt(anio), parseInt(p[1]) - 1, parseInt(p[0]));
+          }
+        }
+        return new Date(fechaStr);
+      }
+      const formateaMX = (f) =>
+        `${String(f.getDate()).padStart(2, "0")}/${String(f.getMonth() + 1).padStart(2, "0")}/${f.getFullYear()}`;
+
+      // ==========================================
+      // MOTOR DE EXTRACCIÓN DE TEXTO (COMÚN)
+      // ==========================================
+      async function extraerTextoDePDF(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = async function () {
+            try {
+              const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(this.result) });
+              const pdf = await loadingTask.promise;
+              let texto = "";
+              for (let i = 1; i <= pdf.numPages; i++) {
+                const page = await pdf.getPage(i);
+                const textContent = await page.getTextContent();
+                texto += textContent.items.map((item) => item.str).join(" ") + "\n";
+              }
+              resolve(texto);
+            } catch (e) { reject(e); }
+          };
+          reader.readAsArrayBuffer(file);
+        });
+      }
+
+      // ==========================================
+      // FUNCIÓN 1: LECTURA DE LLEGADAS PROBABLES
+      // ==========================================
+      window.procesarPDFLlegadas = async function (input) {
+        const files = input.files;
+        if (!files || files.length === 0) return;
+        mostrarOverlayCarga();
+        document.getElementById("loading").innerText = "Procesando Llegadas...";
+
+        let totalCreadas = 0;
+        let totalErrores = 0;
+
+        for (const file of files) {
+          try {
+            const textoCrudo = await extraerTextoDePDF(file);
+            if (!textoCrudo.includes("LLEGADAS")) {
+              console.warn("PDF no contiene sección de LLEGADAS");
+              continue;
+            }
+
+            const bloques = textoCrudo.split("N.RES:").slice(1);
+            for (const bloque of bloques) {
+              try {
+                // Folío (obligatorio)
+                const folioMatch = bloque.match(/^\s*(\d+)/);
+                if (!folioMatch || !folioMatch[1].trim()) {
+                  totalErrores++;
+                  continue;
+                }
+                const folio = folioMatch[1].trim();
+
+                // Nombre (obligatorio)
+                const huespedMatch = bloque.match(/NOMB:\s*([^\n\r]{1,50}?)(?=\s+TEL:|\s+COMPA:|\s+ENT:|$)/i);
+                if (!huespedMatch || !huespedMatch[1].trim()) {
+                  totalErrores++;
+                  continue;
+                }
+                const huesped = huespedMatch[1].trim();
+
+                // Compañía (opcional)
+                const compaMatch = bloque.match(/COMPA:\s*([^\n\r]{1,50}?)(?=\s+TIPO:|\s+HABS:|$)/i);
+                const compa = compaMatch ? compaMatch[1].trim() : "";
+
+                // Tipo cuarto (obligatorio)
+                const tipoMatch = bloque.match(/TIPO:\s*([A-Z]{1,3})/i);
+                let tipoReserva = "STANDARD";
+                if (tipoMatch) {
+                  const tC = tipoMatch[1].trim().toUpperCase();
+                  if (tC === "DL") tipoReserva = "DELUXE";
+                  else if (tC === "J") tipoReserva = "JUNIOR";
+                  else if (tC === "V") tipoReserva = "VILLA";
+                  else if (tC === "MS") tipoReserva = "MASTER SUITE";
+                }
+
+                // Fechas (obligatorio)
+                const entMatch = bloque.match(/ENT:\s*(\d{2}\/\d{2}\/\d{2})/i);
+                const salMatch = bloque.match(/SAL:\s*(\d{2}\/\d{2}\/\d{2})/i);
+                if (!entMatch || !salMatch) {
+                  totalErrores++;
+                  continue;
+                }
+                const entrada = entMatch[1];
+                const salida = salMatch[1];
+
+                // Tarifa (opcional)
+                const tarMatch = bloque.match(/TAR:\s*\\?\$?\s*([\d,\.]+)/i) || bloque.match(/([\d,\.]+)\s+Q\.CAP/i);
+                const tarifa = tarMatch ? tarMatch[1].trim() : "";
+
+                // Personas (opcional)
+                const perMatch = bloque.match(/PER:\s*(\d+)/i);
+                const ad = perMatch ? parseInt(perMatch[1]) : 1;
+
+                // Crear registro con historial
+                const ahora = new Date().toISOString();
+                const datosReserva = {
+                  reserva: folio,
+                  huesped: huesped,
+                  compa: compa,
+                  tipoReserva: tipoReserva,
+                  tarifa: tarifa,
+                  entrada: entrada,
+                  salida: salida,
+                  habitacion: "",
+                  estado: "PENDIENTE",
+                  ad: ad,
+                  jr: 0,
+                  mn: 0,
+                  in: 0,
+                  desayuno: false,
+                  historial: [{
+                    evento: "CREACIÓN",
+                    timestamp: ahora,
+                    detalles: "Registro ingresado desde reporte de llegadas"
+                  }]
+                };
+
+                await setDoc(doc(db, "reservaciones", folio), datosReserva, { merge: true });
+                totalCreadas++;
+              } catch (blockError) {
+                console.error("Error procesando bloque individual:", blockError);
+                totalErrores++;
+              }
+            }
+          } catch (error) {
+            console.error("Error OCR en archivo:", error);
+          }
+        }
+
+        alert(`✅ Llegadas: ${totalCreadas} creadas. ⚠️ ${totalErrores} rechazadas (datos incompletos).`);
+        input.value = "";
+        actualizarDatosManualmente();
+      };
+
+      // ==========================================
+      // FUNCIÓN 2: LECTURA DE REPORTE IN-HOUSE (CRUZAMIENTO CON CUARTOS ASIGNADOS)
+      // ==========================================
+      window.procesarPDFInHouse = async function (input) {
+        const files = input.files;
+        if (!files || files.length === 0) return;
+        mostrarOverlayCarga();
+        document.getElementById("loading").innerText = "Procesando Huéspedes en Hotel...";
+
+        let totalActualizadas = 0;
+        let totalErrores = 0;
+
+        for (const file of files) {
+          try {
+            const textoCrudo = await extraerTextoDePDF(file);
+            if (!textoCrudo.includes("REPORTE") && !textoCrudo.includes("ESTADISTICO")) {
+              console.warn("PDF no contiene reporte de huéspedes");
+              continue;
+            }
+
+            // Regex más flexible para capturar: habitación | nombre | monto | entrada | salida | método | folio
+            const regexHuespedes = /(\d{3})\s+([A-Z\s]{3,50}?)\s+([\d,\.]+)\s+(\d{2}\/\d{2}\/\d{2})\s+(\d{2}\/\d{2}\/\d{2})\s+([A-Z\s]{3,20}?)\s+(\d{5,8})/g;
+            let match;
+
+            while ((match = regexHuespedes.exec(textoCrudo)) !== null) {
+              try {
+                const habitacion = match[1].trim();
+                const nombre = match[2].trim();
+                const entrada = match[4].trim();
+                const salida = match[5].trim();
+                const folio = match[7].trim();
+
+                // Validaciones básicas
+                if (!habitacion || !nombre || !folio) {
+                  totalErrores++;
+                  continue;
+                }
+
+                // CRÍTICO: Solo procesar habitaciones que existen en el rack visual
+                if (!esHabitacionValida(habitacion)) {
+                  console.warn(`Habitación ${habitacion} no es válida (no existe en el hotel)`);
+                  totalErrores++;
+                  continue;
+                }
+
+                const ahora = new Date().toISOString();
+                const eventoCruzamiento = {
+                  evento: "CRUZAMIENTO_ASIGNACIÓN",
+                  timestamp: ahora,
+                  detalles: `Huésped asignado a cuarto ${habitacion}`
+                };
+
+                // Merge True: Preserva datos previos (llegadas) y agrega cuarto + estado
+                await setDoc(doc(db, "reservaciones", folio), {
+                  reserva: folio,
+                  huesped: nombre,
+                  entrada: entrada,
+                  salida: salida,
+                  habitacion: habitacion,
+                  estado: "EN CASA",
+                  tipoReserva: "ASIGNADA",
+                  historial: arrayUnion(eventoCruzamiento)
+                }, { merge: true });
+
+                totalActualizadas++;
+              } catch (matchError) {
+                console.error("Error procesando match individual:", matchError);
+                totalErrores++;
+              }
+            }
+          } catch (error) {
+            console.error("Error OCR en archivo:", error);
+          }
+        }
+
+        alert(`🏠 In-House: ${totalActualizadas} asignadas. ⚠️ ${totalErrores} rechazadas.`);
+        input.value = "";
+        actualizarDatosManualmente();
+      };
+
+      // ==========================================
+      // PROCESADOR DE CALENDARIO (AMA DE LLAVES E HISTÓRICO DE BLOQUEOS)
+      // ==========================================
+      // ==========================================
+      // FUNCIÓN 3: LECTURA DE AMA DE LLAVES (ACTUALIZAR ESTADO DE HABITACIONES)
+      // ==========================================
+      window.procesarPDFAma = async function (input) {
+        const files = input.files;
+        if (!files || files.length === 0) return;
+        mostrarOverlayCarga();
+        document.getElementById("loading").innerText = "Procesando Estado de Habitaciones...";
+
+        let totalActualizadas = 0;
+        let totalErrores = 0;
+        const ahora = new Date().toISOString();
+        const fechaStr = new Date(fechaVistaActual).toISOString().split('T')[0];
+
+        for (const file of files) {
+          try {
+            const textoCrudo = await extraerTextoDePDF(file);
+            const textoPlano = textoCrudo.replace(/\s+/g, " ").toUpperCase();
+            const estatusMap = {};
+            const regexAma = /\b(\d{3})\b/g;
+            let match;
+
+            while ((match = regexAma.exec(textoPlano)) !== null) {
+              const habitacion = match[1].trim();
+
+              // CRÍTICO: Solo procesar habitaciones que existen en el rack visual
+              if (!esHabitacionValida(habitacion)) {
+                continue;
+              }
+
+              // Contexto expansivo: 50 chars atrás, 120 adelante
+              const contexto = textoPlano.substring(
+                Math.max(0, match.index - 50),
+                match.index + 120
+              );
+
+              let situacionReal = "OCUPA";
+              let notasBloqueo = "";
+
+              if (contexto.includes("LIMPIA")) {
+                situacionReal = "VACIA LIMPIA";
+              } else if (contexto.includes("SUCIA")) {
+                situacionReal = "VACIA SUCIA";
+              } else if (contexto.includes("BLOQUEA") || contexto.includes("BLOQUEADA")) {
+                situacionReal = "BLOQUEADA";
+                const porMatch = contexto.match(/POR\s+([A-Z0-9\-\s]{1,40}?)(?=\s\d{3}\b|$)/);
+                if (porMatch) {
+                  notasBloqueo = porMatch[1].trim().substring(0, 50);
+                }
+              }
+
+              // No sobreescribir si ya existe un estado mejor
+              if (!estatusMap[habitacion] || situacionReal !== "OCUPA") {
+                estatusMap[habitacion] = { situacion: situacionReal, notasBloqueo: notasBloqueo };
+              }
+            }
+
+            // Guardar en Firestore con historial
+            for (const numHab in estatusMap) {
+              try {
+                const dataHab = estatusMap[numHab];
+                const eventoActualizacion = {
+                  evento: "ACTUALIZACIÓN_AMA_LLAVES",
+                  timestamp: ahora,
+                  detalles: `Estado: ${dataHab.situacion}${dataHab.notasBloqueo ? ` (${dataHab.notasBloqueo})` : ""}`
+                };
+
+                // Colección: habitaciones
+                await setDoc(doc(db, "habitaciones", numHab), {
+                  numero: numHab,
+                  situacion: dataHab.situacion,
+                  notasBloqueo: dataHab.notasBloqueo || "",
+                  ultimaActualizacion: ahora,
+                  historial: arrayUnion(eventoActualizacion)
+                }, { merge: true });
+
+                // Si está bloqueada, agregar al historial de bloqueos
+                if (dataHab.situacion === "BLOQUEADA") {
+                  const docIdBloqueo = `${numHab}_${fechaStr}`;
+                  await setDoc(
+                    doc(db, "bloqueos_historial", docIdBloqueo),
+                    {
+                      habitacion: numHab,
+                      motivo: dataHab.notasBloqueo,
+                      fecha: fechaStr,
+                      timestamp: Date.now()
+                    },
+                    { merge: true }
+                  );
+                }
+
+                totalActualizadas++;
+              } catch (habError) {
+                console.error(`Error procesando habitación ${numHab}:`, habError);
+                totalErrores++;
+              }
+            }
+          } catch (error) {
+            console.error("Error OCR en archivo de Ama de Llaves:", error);
+          }
+        }
+
+        alert(`🧹 ${totalActualizadas} habitaciones actualizadas. ⚠️ ${totalErrores} errores.`);
+        input.value = "";
+        actualizarDatosManualmente();
+      };
+
+      // Exposición global
+      window.toggleSidebar = toggleSidebar;
+      window.toggleTheme = toggleTheme;
+      window.actualizarDatosManualmente = actualizarDatosManualmente;
+      window.moverFechas = moverFechas;
+      window.irAHoy = irAHoy;
+      window.cambiarVista = cambiarVista;
+      window.cambiarVistaSecundaria = cambiarVistaSecundaria;
+      window.procesarPDFLlegadas = procesarPDFLlegadas;
+      window.procesarPDFInHouse = procesarPDFInHouse;
+      window.procesarPDFAma = procesarPDFAma;
+      window.filtrarReservas = filtrarReservas;
+      window.cambiarMesMiniCalendario = cambiarMesMiniCalendario;
+      window.seleccionarDia = seleccionarDia;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,2244 @@
+<!doctype html>
+<html>
+  <head>
+    <base target="_top" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    </script>
+    <script src="js/dashboard.js?v=1.0.29" defer></script>
+    <script src="js/modalHabitacion.js?v=1.0.29" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=1.0.29" />
+    <script
+      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCPqPgcphl3tfMlekd2mcVQMSOXiIAxGFM&libraries=places&callback=initGooglePlaces"
+      async
+      defer
+    ></script>
+  </head>
+  <body>
+    <div class="global-header">
+      <div class="header-left">
+        <button
+          class="menu-btn"
+          onclick="toggleSidebar()"
+          title="Menú principal"
+        >
+          <span class="material-symbols-outlined" style="font-size: 28px"
+            >menu</span
+          >
+        </button>
+        <div class="logo-container">
+          <span
+            class="material-symbols-outlined"
+            style="
+              font-size: 32px;
+              color: var(--primary);
+              font-variation-settings: &quot;FILL&quot; 1;
+            "
+            >domain</span
+          >
+          <span class="logo-text">Callimar</span>
+        </div>
+
+        <div class="date-controls" id="controlesFecha">
+          <button class="btn-hoy" onclick="irAHoy()">Hoy</button>
+          <button
+            class="btn-arrow"
+            onclick="moverFechas(-1)"
+            title="Día anterior"
+          >
+            &#10094;
+          </button>
+          <button
+            class="btn-arrow"
+            onclick="moverFechas(1)"
+            title="Día siguiente"
+          >
+            &#10095;
+          </button>
+        </div>
+      </div>
+
+      <div class="header-center" id="tituloFechaCentral">
+        <span id="diaActualTitle" class="dia-actual">...</span>
+        <span id="mesActualTitle" class="mes-actual">...</span>
+      </div>
+
+      <div class="header-right">
+        <button
+          class="btn-icon"
+          id="btnUploadAma"
+          onclick="document.getElementById('inputAma').click()"
+          title="Actualizar Estatus (Ama de Llaves)"
+          style="display: flex"
+        >
+          <span
+            class="material-symbols-outlined"
+            style="font-size: 26px; color: var(--primary)"
+            >cleaning_services</span
+          >
+        </button>
+        <input
+          type="file"
+          id="inputAma"
+          accept=".pdf"
+          style="display: none"
+          onchange="procesarPDFAma(this)"
+          multiple
+        />
+
+        <button
+          class="btn-icon"
+          id="btnUploadDocs"
+          onclick="document.getElementById('inputDocs').click()"
+          title="Cargar Llegadas/Huéspedes"
+          style="display: none"
+        >
+          <span
+            class="material-symbols-outlined"
+            style="font-size: 26px; color: var(--primary)"
+            >person_add</span
+          >
+        </button>
+        <input
+          type="file"
+          id="inputDocs"
+          accept=".pdf"
+          style="display: none"
+          onchange="procesarPDFsCombinados(this)"
+          multiple
+        />
+
+        <div class="view-switcher" id="switcherTapeRack">
+          <button
+            id="btnTape"
+            class="view-btn active"
+            onclick="cambiarVistaSecundaria('tape')"
+            title="Gráfica"
+          >
+            <span
+              class="material-symbols-outlined"
+              style="font-size: 24px; margin-right: 4px"
+              >view_timeline</span
+            >
+          </button>
+          <button
+            id="btnRack"
+            class="view-btn"
+            onclick="cambiarVistaSecundaria('rack')"
+            title="Rack"
+          >
+            <span
+              class="material-symbols-outlined"
+              style="font-size: 24px; margin-right: 4px"
+              >grid_view</span
+            >
+          </button>
+        </div>
+
+        <div
+          id="loading"
+          style="font-size: 14px; font-weight: 500; color: var(--primary)"
+        ></div>
+
+        <button
+          class="btn-icon"
+          onclick="toggleTheme()"
+          title="Cambiar Tema Dark/Light"
+        >
+          <span
+            id="iconTheme"
+            class="material-symbols-outlined"
+            style="font-size: 26px"
+            >lightbulb</span
+          >
+        </button>
+
+        <button
+          class="btn-icon"
+          onclick="actualizarDatosManualmente()"
+          title="Actualizar Base de Datos"
+        >
+          <span class="material-symbols-outlined" style="font-size: 26px"
+            >sync</span
+          >
+        </button>
+      </div>
+    </div>
+
+    <div class="app-body">
+      <div class="sidebar" id="mainSidebar">
+        <div class="sidebar-create-container">
+          <button class="btn-create ripple" onclick="toggleCreateMenu(event)">
+            <span class="material-symbols-outlined create-plus-icon">add</span>
+            <span class="create-text">Nuevo</span>
+            <span class="material-symbols-outlined arrow-icon"
+              >arrow_drop_down</span
+            >
+          </button>
+          <div class="create-menu" id="createMenu">
+            <a
+              href="#"
+              class="create-menu-item"
+              onclick="
+                event.preventDefault();
+                abrirModalNuevaReserva();
+              "
+            >
+              <span class="material-symbols-outlined">book_online</span> Reservación
+            </a>
+            <a
+              href="#"
+              class="create-menu-item"
+              onclick="
+                event.preventDefault();
+                abrirModalBuscarCheckIn();
+              "
+            >
+              <span class="material-symbols-outlined">login</span> Check-in
+            </a>
+            <a
+              href="#"
+              class="create-menu-item"
+              onclick="
+                event.preventDefault();
+                abrirModalBuscarCheckOut();
+              "
+            >
+              <span class="material-symbols-outlined">logout</span> Check-out
+            </a>
+          </div>
+        </div>
+
+        <div class="mini-calendar-wrapper">
+          <div class="mc-header">
+            <span id="mcMesTitle">...</span>
+            <div class="mc-nav">
+              <button class="mc-nav-btn" onclick="cambiarMesMiniCalendario(-1)">
+                &#10094;
+              </button>
+              <button class="mc-nav-btn" onclick="cambiarMesMiniCalendario(1)">
+                &#10095;
+              </button>
+            </div>
+          </div>
+          <div class="mc-grid" id="mcGrid"></div>
+        </div>
+
+        <div class="menu-divider"></div>
+
+        <div class="sidebar-menu">
+          <a
+            class="menu-item active"
+            id="navCalendario"
+            onclick="cambiarVista('calendario')"
+          >
+            <span class="material-symbols-outlined">bed</span> Habitaciones
+          </a>
+          <a
+            class="menu-item"
+            id="navReservas"
+            onclick="cambiarVista('reservas')"
+          >
+            <span class="material-symbols-outlined">book_online</span> Reservaciones
+          </a>
+          <a class="menu-item" id="navStats" onclick="cambiarVista('stats')">
+            <span class="material-symbols-outlined">analytics</span>
+            Estadísticas
+          </a>
+          <a
+            class="menu-item"
+            id="navAudit"
+            onclick="cambiarVista('auditoria')"
+          >
+            <span class="material-symbols-outlined">history_edu</span> Auditoría
+          </a>
+        </div>
+      </div>
+
+      <div class="main-wrapper">
+        <div id="loadingOverlay" class="loading-overlay hidden">
+          <div class="loading-spinner"></div>
+        </div>
+        <div class="gantt-container" id="ganttContainer">
+          <div class="rooms-column" id="roomsCol"></div>
+          <div class="timeline" id="timelineCont">
+            <div class="dates-row" id="datesRow"></div>
+            <div
+              id="gridContainer"
+              style="display: flex; flex-direction: column; flex-grow: 1"
+            ></div>
+          </div>
+        </div>
+
+        <div class="rack-container" id="rackContainer"></div>
+
+        <div class="stats-view" id="statsContainer">
+          <div class="stats-actions">
+            <div class="dropdown-container">
+              <button
+                class="btn-create ripple"
+                onclick="togglePrintMenu(event)"
+              >
+                <span class="material-symbols-outlined create-plus-icon"
+                  >print</span
+                >
+                <span class="create-text">Imprimir</span>
+                <span class="material-symbols-outlined arrow-icon"
+                  >arrow_drop_down</span
+                >
+              </button>
+              <div
+                class="create-menu"
+                id="printMenu"
+                style="right: 0; left: auto"
+              >
+                <a
+                  href="#"
+                  class="create-menu-item"
+                  onclick="
+                    imprimirReporte('habitaciones');
+                    event.preventDefault();
+                  "
+                >
+                  <span class="material-symbols-outlined">bed</span> Reporte
+                  Habitaciones
+                </a>
+                <a
+                  href="#"
+                  class="create-menu-item"
+                  onclick="
+                    imprimirReporte('huespedes');
+                    event.preventDefault();
+                  "
+                >
+                  <span class="material-symbols-outlined">groups</span> Reporte
+                  Huéspedes
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span class="material-symbols-outlined">group</span> Resumen
+              operativo
+            </div>
+            <div class="kpi-container" id="kpiContainer"></div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="card" style="grid-column: span 2">
+              <div class="card-title">
+                <span class="material-symbols-outlined">bed</span> Estado y
+                movimientos de habitaciones
+              </div>
+              <div class="table-container">
+                <table class="data-table" id="tablaHabitaciones">
+                  <thead>
+                    <tr>
+                      <th>Tipo</th>
+                      <th>Total Hab.</th>
+                      <th>Limpias</th>
+                      <th>Sucias</th>
+                      <th>Ocupadas</th>
+                      <th>Bloqueadas</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">
+                <span class="material-symbols-outlined">bar_chart</span>
+                Inventario Global (100%)
+              </div>
+              <div class="chart-container">
+                <canvas id="limpiezaChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="card" style="grid-column: span 2">
+              <div class="card-title">
+                <span class="material-symbols-outlined">groups</span> Estatus de
+                ocupación
+              </div>
+              <div class="table-container">
+                <table class="data-table" id="tablaMovimientos">
+                  <thead>
+                    <tr>
+                      <th>Movimiento</th>
+                      <th>Adultos</th>
+                      <th>Juniors</th>
+                      <th>Menores</th>
+                      <th>Infantes</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">
+                <span class="material-symbols-outlined">restaurant</span>
+                Pronóstico de restaurante
+              </div>
+              <div class="fb-grid" id="fbGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VISTA 4: AUDITORÍA -->
+        <div
+          class="stats-view"
+          id="auditContainer"
+          style="display: none; padding: 24px"
+        >
+          <div class="card" style="margin-bottom: 24px">
+            <div class="card-title">
+              <span class="material-symbols-outlined">search_check</span>
+              Búsqueda de Auditoría
+            </div>
+            <div
+              style="
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+                padding: 16px;
+              "
+            >
+              <div class="md3-field md3-field-full">
+                <label>Auditar Habitación</label>
+                <div style="display: flex; gap: 8px">
+                  <input
+                    type="text"
+                    id="inputAuditHab"
+                    class="md3-input"
+                    placeholder="Ej. 101"
+                    oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                  />
+                  <button
+                    class="md3-btn-filled"
+                    onclick="auditarHabitacion()"
+                    style="
+                      padding: 0 20px;
+                      border-radius: 12px;
+                      font-size: 13px;
+                    "
+                  >
+                    Auditar
+                  </button>
+                </div>
+              </div>
+              <div class="md3-field md3-field-full">
+                <label>Auditar Reservación (Folio)</label>
+                <div style="display: flex; gap: 8px">
+                  <input
+                    type="text"
+                    id="inputAuditFolio"
+                    class="md3-input"
+                    placeholder="Ej. 86993"
+                  />
+                  <button
+                    class="md3-btn-filled"
+                    onclick="auditarReserva()"
+                    style="
+                      padding: 0 20px;
+                      border-radius: 12px;
+                      font-size: 13px;
+                    "
+                  >
+                    Auditar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            id="auditResultsArea"
+            style="display: flex; flex-direction: column; gap: 24px"
+          >
+            <div
+              class="card"
+              style="
+                text-align: center;
+                color: var(--text-muted);
+                padding: 40px;
+              "
+            >
+              <span class="material-symbols-outlined" style="font-size: 48px"
+                >manage_search</span
+              >
+              <p style="margin-top: 12px">
+                Ingresa una habitación o un número de reservación para comenzar la
+                auditoría.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reservas-view" id="reservasContainer">
+          <div class="search-container">
+            <button
+              class="md3-btn-filled"
+              onclick="window.abrirModalAsignacionMasiva()"
+              title="Asignar habitaciones a las llegadas de hoy"
+              style="white-space:nowrap;"
+            >Asignación del día</button>
+            <div class="search-bar">
+              <span class="material-symbols-outlined search-icon">search</span>
+              <input
+                type="text"
+                id="searchReserva"
+                class="search-input"
+                placeholder="Buscar folio, huésped o habitación..."
+                onkeyup="filtrarReservas()"
+              />
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="data-table" id="tablaListaReservas">
+              <thead>
+                <tr>
+                  <th style="width: 8%">Reservación</th>
+                  <th style="text-align: left">Huésped</th>
+                  <th>Llegada</th>
+                  <th>Salida</th>
+                  <th>Habitación</th>
+                  <th>Tarifa</th>
+                  <th>Agencia</th>
+                  <th>Estatus</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODAL: GESTIÓN DE SITUACIÓN DE HABITACIÓN                    -->
+    <!-- ============================================================ -->
+    <div id="modalHabitacionWrapper" class="md3-modal-wrapper" style="display:none;">
+      <div class="md3-modal-scrim" onclick="cerrarModalHabitacion()"></div>
+      <div class="md3-modal-surface" style="max-width:440px;width:95%;border-radius:24px;overflow:hidden;">
+        <!-- Header con color dinámico según estado -->
+        <div id="modalHabHeader" style="display:flex;align-items:center;gap:12px;padding:20px 24px 16px;">
+          <div id="modalHabHeaderIcon" style="width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <span id="modalHabIcono" class="material-symbols-outlined" style="font-size:22px;color:#fff;font-variation-settings:'FILL' 1;">meeting_room</span>
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div id="modalHabNumero" style="font-family:'Google Sans',sans-serif;font-size:20px;font-weight:500;color:var(--text-main);line-height:1.1;"></div>
+            <div id="modalHabTipo" style="font-size:11px;text-transform:uppercase;letter-spacing:0.8px;color:var(--text-muted);font-weight:500;margin-top:2px;"></div>
+          </div>
+          <button class="md3-icon-button" onclick="cerrarModalHabitacion()">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <!-- Cuerpo dinámico -->
+        <div id="modalHabBody" style="padding:0 24px 8px;"></div>
+
+        <!-- Acciones -->
+        <div id="modalHabActions" style="display:flex;justify-content:flex-end;gap:8px;padding:12px 24px 20px;"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODAL: EDITAR RESERVACIÓN                                     -->
+    <!-- ============================================================ -->
+    <div
+      id="modalEdicionWrapper"
+      class="md3-modal-wrapper"
+      style="display: none"
+    >
+      <div class="md3-modal-scrim" onclick="cerrarModalEditar()"></div>
+      <div class="md3-modal-surface md3-modal-surface-wide">
+        <div class="md3-modal-header">
+          <h2 class="md3-modal-title">
+            Editar Reservación
+            <span
+              id="mdlReqFolio"
+              style="color: var(--primary); font-weight: 600"
+            ></span>
+          </h2>
+          <button class="md3-icon-button" onclick="cerrarModalEditar()">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <div class="md3-modal-body">
+          <!-- Tab Bar -->
+          <div class="md3-tab-bar">
+            <button
+              class="md3-tab active"
+              onclick="switchTab(this, 'mdlTab-reserva')"
+            >
+              <span class="material-symbols-outlined">book_online</span>
+              Reservación
+            </button>
+            <button class="md3-tab" onclick="switchTab(this, 'mdlTab-huesped')">
+              <span class="material-symbols-outlined">contact_phone</span>
+              Contacto
+            </button>
+            <button
+              class="md3-tab"
+              onclick="switchTab(this, 'mdlTab-vehiculo')"
+            >
+              <span class="material-symbols-outlined">directions_car</span>
+              Vehículo
+            </button>
+            <button
+              class="md3-tab"
+              onclick="switchTab(this, 'mdlTab-habitacion')"
+            >
+              <span class="material-symbols-outlined">bed</span> Habitación
+            </button>
+          </div>
+
+          <!-- TAB 1: Reservación -->
+          <div class="md3-tab-panel active" id="mdlTab-reserva">
+            <div class="md3-form-grid">
+              <!-- Identidad -->
+              <div class="md3-field col-3">
+                <label>Número de reservación</label
+                ><input
+                  type="text"
+                  id="mdlReserva"
+                  class="md3-input"
+                  placeholder="Ej. 123456"
+                  readonly
+                  style="background: var(--surface-variant-alpha)"
+                />
+              </div>
+              <div class="md3-field col-6">
+                <label>Huésped</label
+                ><input
+                  type="text"
+                  id="mdlHuesped"
+                  class="md3-input"
+                  placeholder="Ej. Juan Pérez"
+                />
+              </div>
+              <div class="md3-field col-3">
+                <label>Agencia</label
+                ><input
+                  type="text"
+                  id="mdlAgencia"
+                  class="md3-input"
+                  placeholder="Ej. Booking"
+                />
+              </div>
+
+              <!-- Fechas y Habitación -->
+              <div class="md3-field col-3">
+                <label>Llegada</label
+                ><input
+                  type="date"
+                  id="mdlLlegada"
+                  class="md3-input"
+                  oninput="recalcularValoresAutomaticos('mdl')"
+                />
+              </div>
+              <div class="md3-field col-3">
+                <label>Salida</label
+                ><input
+                  type="date"
+                  id="mdlSalida"
+                  class="md3-input"
+                  oninput="recalcularValoresAutomaticos('mdl')"
+                />
+              </div>
+              <div class="md3-field col-3">
+                <label>Tipo</label
+                ><input
+                  type="text"
+                  id="mdlTipo"
+                  class="md3-input"
+                  placeholder="Ej. DELUXE"
+                />
+              </div>
+              <div class="md3-field col-3">
+                <label>Habitación</label
+                ><select
+                    id="mdlHab"
+                    class="md3-select"
+                    onchange="if(window.cargarInventarioHabitacion) window.cargarInventarioHabitacion(this.value,'mdlInv')"
+                  >
+                  <option value="">— Sin asignar —</option>
+                </select>
+              </div>
+
+              <!-- Ocupación -->
+              <div class="md3-field col-3">
+                <label>Adultos *</label
+                ><input
+                  type="number"
+                  id="mdlAd"
+                  class="md3-input"
+                  placeholder="Ej. 2"
+                  min="1"
+                  value="1"
+                  oninput="recalcularValoresAutomaticos('mdl')"
+                />
+              </div>
+              <div class="md3-field col-3">
+                <label>Juniors</label
+                ><input
+                  type="number"
+                  id="mdlJr"
+                  class="md3-input"
+                  placeholder="Ej. 0"
+                  min="0"
+                  value="0"
+                  oninput="recalcularValoresAutomaticos('mdl')"
+                />
+              </div>
+              <div class="md3-field col-3">
+                <label>Menores</label
+                ><input
+                  type="number"
+                  id="mdlMn"
+                  class="md3-input"
+                  placeholder="Ej. 0"
+                  min="0"
+                  value="0"
+                  oninput="recalcularValoresAutomaticos('mdl')"
+                />
+              </div>
+              <div class="md3-field col-3">
+                <label>Infantes</label
+                ><input
+                  type="number"
+                  id="mdlIn"
+                  class="md3-input"
+                  placeholder="Ej. 0"
+                  min="0"
+                  value="0"
+                />
+              </div>
+
+              <!-- Tarifas y Administrativo -->
+              <div class="md3-field col-3">
+                <label>Tarifa</label
+                ><input
+                  type="text"
+                  id="mdlTarifa"
+                  class="md3-input"
+                  placeholder="Ej. 2,500.00"
+                  oninput="recalcularValoresAutomaticos('mdl')"
+                />
+              </div>
+              <div class="md3-field col-3">
+                <label>Tarifa total</label
+                ><input
+                  type="text"
+                  id="mdlTarifaTotal"
+                  class="md3-input"
+                  placeholder="Ej. 7,500.00"
+                  readonly
+                  style="background: var(--surface-variant-alpha)"
+                />
+              </div>
+              <div class="md3-field col-3">
+                <label>Cuenta maestra</label
+                ><input
+                  type="text"
+                  id="mdlCuentaMaestra"
+                  class="md3-input"
+                  placeholder="Ej. 101"
+                />
+              </div>
+              <div
+                class="md3-field col-3"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  justify-content: center;
+                "
+              >
+                <label style="margin-bottom: 8px">Incluye Desayuno</label
+                ><input
+                  type="checkbox"
+                  id="mdlDesayuno"
+                  class="md3-input-checkbox"
+                  style="width: 20px; height: 20px"
+                />
+              </div>
+
+              <!-- Extra -->
+              <div class="md3-field col-3">
+                <label>Folio cortesía</label
+                ><input
+                  type="text"
+                  id="mdlCortesias"
+                  class="md3-input"
+                  placeholder="Ej. 1234, 1235"
+                />
+              </div>
+              <div class="md3-field col-3">
+                <label>Toallas alberca</label
+                ><input
+                  type="number"
+                  id="mdlToallasAlberca"
+                  class="md3-input"
+                  placeholder="Ej. 2"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-6"></div>
+
+              <!-- Notas -->
+              <div class="md3-field md3-field-full">
+                <label>Notas</label
+                ><textarea
+                  id="mdlNotas"
+                  class="md3-input"
+                  placeholder="Ej. El huésped llegará tarde..."
+                  rows="2"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Contacto -->
+          <div class="md3-tab-panel" id="mdlTab-huesped">
+            <div class="md3-form-grid">
+              <div class="md3-field col-4">
+                <label>Teléfono</label
+                ><input
+                  type="text"
+                  id="mdlTel"
+                  class="md3-input"
+                  placeholder="Ej. 3312345678"
+                  oninput="this.value = this.value.replace(/[^0-9\-]/g, '')"
+                />
+              </div>
+              <div class="md3-field col-8">
+                <label>Correo electrónico</label
+                ><input
+                  type="email"
+                  id="mdlEmail"
+                  class="md3-input"
+                  placeholder="Ej. correo@ejemplo.com"
+                  list="listEmails"
+                />
+              </div>
+
+              <div class="md3-field col-8">
+                <label>Dirección (calle y número)</label>
+                <input
+                  type="text"
+                  id="mdlCalle"
+                  class="md3-input places-input"
+                  placeholder="Ej. Av. Vallarta 123..."
+                  autocomplete="off"
+                />
+              </div>
+              <div class="md3-field col-4">
+                <label>Código postal</label
+                ><input
+                  type="text"
+                  id="mdlCP"
+                  class="md3-input"
+                  placeholder="Ej. 45000"
+                />
+              </div>
+
+              <div class="md3-field col-4">
+                <label>País</label>
+                <input
+                  type="text"
+                  id="mdlPais"
+                  class="md3-input"
+                  placeholder="Ej. MÉXICO"
+                  list="listPaises"
+                  oninput="actualizarListaEstados('mdlPais', 'mdlListEstados')"
+                />
+              </div>
+              <div class="md3-field col-4">
+                <label>Estado / Provincia</label>
+                <input
+                  type="text"
+                  id="mdlEstado"
+                  class="md3-input"
+                  placeholder="Ej. JALISCO"
+                  list="mdlListEstados"
+                />
+                <datalist id="mdlListEstados"></datalist>
+              </div>
+              <div class="md3-field col-4">
+                <label>Municipio / Ciudad</label
+                ><input
+                  type="text"
+                  id="mdlMunicipio"
+                  class="md3-input"
+                  placeholder="Ej. GUADALAJARA"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Vehículo -->
+          <div class="md3-tab-panel" id="mdlTab-vehiculo">
+            <div class="md3-form-grid">
+              <div class="md3-field col-4">
+                <label>Placas</label
+                ><input
+                  type="text"
+                  id="mdlAutoPlacas"
+                  class="md3-input"
+                  placeholder="Ej. JKK-1234"
+                />
+              </div>
+              <div class="md3-field col-4">
+                <label>Marca</label
+                ><input
+                  type="text"
+                  id="mdlAutoMarca"
+                  class="md3-input"
+                  placeholder="Ej. TOYOTA"
+                  list="listMarcas"
+                />
+              </div>
+              <div class="md3-field col-4">
+                <label>Color</label
+                ><input
+                  type="text"
+                  id="mdlAutoColor"
+                  class="md3-input"
+                  placeholder="Ej. BLANCO"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: Habitación -->
+          <div class="md3-tab-panel" id="mdlTab-habitacion">
+            <div class="md3-form-grid">
+              <!-- Dual Inputs -->
+              <div class="md3-field col-3">
+                <label>Toallas Blancas</label>
+                <div style="display: flex; gap: 4px">
+                  <input
+                    type="number"
+                    id="mdlInvToallasBlancasBase"
+                    class="md3-input"
+                    placeholder="Estándar"
+                    title="Estándar"
+                    min="0"
+                    style="width: 50%"
+                  /><input
+                    type="number"
+                    id="mdlInvToallasBlancasExtra"
+                    class="md3-input"
+                    placeholder="Extra"
+                    title="Extra"
+                    min="0"
+                    style="width: 50%"
+                  />
+                </div>
+              </div>
+              <div class="md3-field col-3">
+                <label>Cobijas</label>
+                <div style="display: flex; gap: 4px">
+                  <input
+                    type="number"
+                    id="mdlInvCobijasBase"
+                    class="md3-input"
+                    placeholder="Estándar"
+                    title="Estándar"
+                    min="0"
+                    style="width: 50%"
+                  /><input
+                    type="number"
+                    id="mdlInvCobijasExtra"
+                    class="md3-input"
+                    placeholder="Extra"
+                    title="Extra"
+                    min="0"
+                    style="width: 50%"
+                  />
+                </div>
+              </div>
+              <div class="md3-field col-3">
+                <label>Llave de hab.</label>
+                <div style="display: flex; gap: 4px">
+                  <input
+                    type="number"
+                    id="mdlInvLlaveBase"
+                    class="md3-input"
+                    placeholder="Est."
+                    title="Estándar"
+                    min="0"
+                    style="width: 50%"
+                  /><input
+                    type="number"
+                    id="mdlInvLlaveExtra"
+                    class="md3-input"
+                    placeholder="Ext."
+                    title="Extra"
+                    min="0"
+                    style="width: 50%"
+                  />
+                </div>
+              </div>
+              <div class="md3-field col-3">
+                <label>Plancha</label>
+                <div style="display: flex; gap: 4px">
+                  <input
+                    type="number"
+                    id="mdlInvPlanchaBase"
+                    class="md3-input"
+                    placeholder="Est."
+                    title="Estándar"
+                    min="0"
+                    style="width: 50%"
+                  /><input
+                    type="number"
+                    id="mdlInvPlanchaExtra"
+                    class="md3-input"
+                    placeholder="Ext."
+                    title="Extra"
+                    min="0"
+                    style="width: 50%"
+                  />
+                </div>
+              </div>
+
+              <!-- Single Inputs -->
+              <div class="md3-field col-2">
+                <label>Toallas mano</label
+                ><input
+                  type="number"
+                  id="mdlInvToallasMano"
+                  class="md3-input"
+                  placeholder="Ej. 2"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Tapete</label
+                ><input
+                  type="number"
+                  id="mdlInvTapete"
+                  class="md3-input"
+                  placeholder="Ej. 1"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Televisión</label
+                ><input
+                  type="number"
+                  id="mdlInvTV"
+                  class="md3-input"
+                  placeholder="Ej. 1"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Teléfono Hab.</label
+                ><input
+                  type="number"
+                  id="mdlInvTelHab"
+                  class="md3-input"
+                  placeholder="Ej. 1"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Puerta Cristal</label
+                ><input
+                  type="number"
+                  id="mdlInvPuertaCristal"
+                  class="md3-input"
+                  placeholder="Ej. 1"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Secadora</label
+                ><input
+                  type="number"
+                  id="mdlInvSecadora"
+                  class="md3-input"
+                  placeholder="Ej. 1"
+                  min="0"
+                />
+              </div>
+
+              <div class="md3-field col-2">
+                <label>Aire Acond.</label
+                ><input
+                  type="number"
+                  id="mdlInvAire"
+                  class="md3-input"
+                  placeholder="Ej. 1"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Espejos</label
+                ><input
+                  type="number"
+                  id="mdlInvEspejos"
+                  class="md3-input"
+                  placeholder="Ej. 2"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Tocador</label
+                ><input
+                  type="number"
+                  id="mdlInvTocador"
+                  class="md3-input"
+                  placeholder="Ej. 1"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Buroes</label
+                ><input
+                  type="number"
+                  id="mdlInvBuroes"
+                  class="md3-input"
+                  placeholder="Ej. 2"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Cestos basura</label
+                ><input
+                  type="number"
+                  id="mdlInvCestos"
+                  class="md3-input"
+                  placeholder="Ej. 2"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Vasos cristal</label
+                ><input
+                  type="number"
+                  id="mdlInvVasos"
+                  class="md3-input"
+                  placeholder="Ej. 4"
+                  min="0"
+                />
+              </div>
+
+              <div class="md3-field col-2">
+                <label>Llave caja fte.</label
+                ><input
+                  type="number"
+                  id="mdlInvCajaFuerte"
+                  class="md3-input"
+                  placeholder="Ej. 1"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Almohadas</label
+                ><input
+                  type="number"
+                  id="mdlInvAlmohadas"
+                  class="md3-input"
+                  placeholder="Ej. 4"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Sábanas</label
+                ><input
+                  type="number"
+                  id="mdlInvSabanas"
+                  class="md3-input"
+                  placeholder="Ej. 2"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Colchonetas</label
+                ><input
+                  type="number"
+                  id="mdlInvColchonetas"
+                  class="md3-input"
+                  placeholder="Ej. 0"
+                  min="0"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- fin md3-modal-body -->
+
+        <div
+          class="md3-modal-actions"
+          style="display: flex; justify-content: space-between; width: 100%"
+        >
+          <div style="display: flex; gap: 8px">
+            <button
+              class="md3-btn-icon-action"
+              id="btnCheckinMdl"
+              title="Confirmar Check-In"
+            >
+              <span class="material-symbols-outlined">how_to_reg</span>
+            </button>
+            <button
+              class="md3-btn-icon-action"
+              id="btnImprimirMdl"
+              title="Imprimir Tarjeta"
+            >
+              <span class="material-symbols-outlined">print</span>
+            </button>
+          </div>
+          <div>
+            <button class="md3-btn-text" onclick="cerrarModalEditar()">
+              Cancelar
+            </button>
+            <button
+              class="md3-btn-filled"
+              id="btnGuardarMdl"
+              onclick="guardarEdicionReserva()"
+            >
+              Guardar Todo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODAL: ASIGNAR HABITACIÓN                                     -->
+    <!-- ============================================================ -->
+    <div
+      id="modalAsignarWrapper"
+      class="md3-modal-wrapper"
+      style="display: none"
+    >
+      <div class="md3-modal-scrim" onclick="cerrarModalAsignar()"></div>
+      <div class="md3-modal-surface" style="max-width: 400px">
+        <div class="md3-modal-header">
+          <h2 class="md3-modal-title">
+            Asignar Habitación
+            <span
+              id="mdlAsignarFolio"
+              style="color: var(--primary); font-weight: 600"
+            ></span>
+          </h2>
+          <button class="md3-icon-button" onclick="cerrarModalAsignar()">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="md3-modal-body" style="padding: 16px 24px 24px">
+          <p
+            style="
+              font-size: 14px;
+              color: var(--text-muted);
+              margin-top: 0;
+              margin-bottom: 16px;
+              line-height: 1.5;
+            "
+          >
+            Huésped:
+            <strong
+              id="mdlAsignarHuesped"
+              style="color: var(--text-main)"
+            ></strong
+            ><br />
+            Tipo Solicitado:
+            <strong
+              id="mdlAsignarTipo"
+              style="color: var(--text-main)"
+            ></strong>
+          </p>
+          <div class="md3-field md3-field-full">
+            <label style="font-size:11px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:8px;">Habitación disponible</label>
+            <div id="picker_asignar" class="ma-picker" data-value="">
+              <div class="ma-pill" onclick="window._maPToggle('asignar', event)">
+                <span class="ma-pill-empty">Sin asignar</span>
+                <span class="material-symbols-outlined ma-pill-arrow">expand_more</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="md3-modal-actions">
+          <button class="md3-btn-text" onclick="cerrarModalAsignar()">
+            Cancelar
+          </button>
+          <button
+            class="md3-btn-filled"
+            id="btnGuardarAsignar"
+            onclick="guardarAsignacion()"
+          >
+            Guardar y Asignar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODAL: NUEVA RESERVACIÓN                                      -->
+    <!-- ============================================================ -->
+    <div
+      id="modalNuevaReservaWrapper"
+      class="md3-modal-wrapper"
+      style="display: none"
+    >
+      <div class="md3-modal-scrim" onclick="cerrarModalNuevaReserva()"></div>
+      <div class="md3-modal-surface md3-modal-surface-wide">
+        <div class="md3-modal-header">
+          <h2 class="md3-modal-title">Nueva Reservación</h2>
+          <button class="md3-icon-button" onclick="cerrarModalNuevaReserva()">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <div class="md3-modal-body">
+          <!-- Tab Bar -->
+          <div class="md3-tab-bar">
+            <button
+              class="md3-tab active"
+              onclick="switchTab(this, 'newTab-reserva')"
+            >
+              <span class="material-symbols-outlined">book_online</span>
+              Reservación
+            </button>
+            <button class="md3-tab" onclick="switchTab(this, 'newTab-huesped')">
+              <span class="material-symbols-outlined">contact_phone</span>
+              Contacto
+            </button>
+            <button
+              class="md3-tab"
+              onclick="switchTab(this, 'newTab-vehiculo')"
+            >
+              <span class="material-symbols-outlined">directions_car</span>
+              Vehículo
+            </button>
+            <button
+              class="md3-tab"
+              onclick="switchTab(this, 'newTab-habitacion')"
+            >
+              <span class="material-symbols-outlined">bed</span> Habitación
+            </button>
+          </div>
+
+          <!-- TAB 1: Reservación -->
+          <div class="md3-tab-panel active" id="newTab-reserva">
+            <div class="md3-form-grid">
+              <!-- Identidad -->
+              <div class="md3-field col-3">
+                <label>Número de reservación *</label
+                ><input
+                  type="text"
+                  id="newResFolio"
+                  class="md3-input"
+                  placeholder="Ej. 123456"
+                  oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                />
+              </div>
+              <div class="md3-field col-6">
+                <label>Huésped *</label
+                ><input
+                  type="text"
+                  id="newResHuesped"
+                  class="md3-input"
+                  style="text-transform: uppercase"
+                  placeholder="Ej. Juan Pérez"
+                />
+              </div>
+              <div class="md3-field col-3">
+                <label>Agencia</label
+                ><input
+                  type="text"
+                  id="newResAgencia"
+                  class="md3-input"
+                  placeholder="Ej. Booking"
+                />
+              </div>
+
+              <!-- Fechas y Habitación -->
+              <div class="md3-field col-3">
+                <label>Llegada *</label
+                ><input
+                  type="date"
+                  id="newResLlegada"
+                  class="md3-input"
+                  oninput="recalcularValoresAutomaticos('new')"
+                />
+              </div>
+              <div class="md3-field col-3">
+                <label>Salida *</label
+                ><input
+                  type="date"
+                  id="newResSalida"
+                  class="md3-input"
+                  oninput="recalcularValoresAutomaticos('new')"
+                />
+              </div>
+              <div class="md3-field col-3">
+                <label>Tipo</label
+                ><input
+                  type="text"
+                  id="newResTipo"
+                  class="md3-input"
+                  style="text-transform: uppercase"
+                  placeholder="Ej. DELUXE"
+                />
+              </div>
+              <div class="md3-field col-3">
+                <label>Habitación</label
+                ><select
+                    id="newResHab"
+                    class="md3-select"
+                    onchange="if(window.cargarInventarioHabitacion) window.cargarInventarioHabitacion(this.value,'newInv')"
+                  >
+                  <option value="">— Sin asignar —</option>
+                </select>
+              </div>
+
+              <!-- Ocupación -->
+              <div class="md3-field col-3">
+                <label>Adultos *</label
+                ><input
+                  type="number"
+                  id="newResAd"
+                  class="md3-input"
+                  placeholder="Ej. 2"
+                  min="1"
+                  value="1"
+                  oninput="recalcularValoresAutomaticos('new')"
+                />
+              </div>
+              <div class="md3-field col-3">
+                <label>Juniors</label
+                ><input
+                  type="number"
+                  id="newResJr"
+                  class="md3-input"
+                  placeholder="Ej. 0"
+                  min="0"
+                  value="0"
+                  oninput="recalcularValoresAutomaticos('new')"
+                />
+              </div>
+              <div class="md3-field col-3">
+                <label>Menores</label
+                ><input
+                  type="number"
+                  id="newResMn"
+                  class="md3-input"
+                  placeholder="Ej. 0"
+                  min="0"
+                  value="0"
+                  oninput="recalcularValoresAutomaticos('new')"
+                />
+              </div>
+              <div class="md3-field col-3">
+                <label>Infantes</label
+                ><input
+                  type="number"
+                  id="newResIn"
+                  class="md3-input"
+                  placeholder="Ej. 0"
+                  min="0"
+                  value="0"
+                />
+              </div>
+
+              <!-- Tarifas y Administrativo -->
+              <div class="md3-field col-3">
+                <label>Tarifa</label
+                ><input
+                  type="text"
+                  id="newResTarifa"
+                  class="md3-input"
+                  placeholder="Ej. 2,500.00"
+                  oninput="recalcularValoresAutomaticos('new')"
+                />
+              </div>
+              <div class="md3-field col-3">
+                <label>Tarifa total</label
+                ><input
+                  type="text"
+                  id="newResTarifaTotal"
+                  class="md3-input"
+                  placeholder="Ej. 7,500.00"
+                  readonly
+                  style="background: var(--surface-variant-alpha)"
+                />
+              </div>
+              <div class="md3-field col-3">
+                <label>Cuenta maestra</label
+                ><input
+                  type="text"
+                  id="newResCuentaMaestra"
+                  class="md3-input"
+                  placeholder="Ej. 101"
+                />
+              </div>
+              <div
+                class="md3-field col-3"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  justify-content: center;
+                "
+              >
+                <label style="margin-bottom: 8px">Incluye Desayuno</label
+                ><input
+                  type="checkbox"
+                  id="newResDesayuno"
+                  class="md3-input-checkbox"
+                  style="width: 20px; height: 20px"
+                />
+              </div>
+
+              <!-- Extra -->
+              <div class="md3-field col-3">
+                <label>Folio cortesía</label
+                ><input
+                  type="text"
+                  id="newResCortesias"
+                  class="md3-input"
+                  placeholder="Ej. 1234, 1235"
+                />
+              </div>
+              <div class="md3-field col-3">
+                <label>Toallas alberca</label
+                ><input
+                  type="number"
+                  id="newResToallasAlberca"
+                  class="md3-input"
+                  placeholder="Ej. 2"
+                  min="0"
+                  value="0"
+                />
+              </div>
+              <div class="md3-field col-6"></div>
+
+              <!-- Notas -->
+              <div class="md3-field md3-field-full">
+                <label>Notas</label
+                ><textarea
+                  id="newResNotas"
+                  class="md3-input"
+                  placeholder="Ej. El huésped llegará tarde..."
+                  rows="2"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Contacto -->
+          <div class="md3-tab-panel" id="newTab-huesped">
+            <div class="md3-form-grid">
+              <div class="md3-field col-4">
+                <label>Teléfono</label
+                ><input
+                  type="text"
+                  id="newResTel"
+                  class="md3-input"
+                  placeholder="Ej. 3312345678"
+                  oninput="this.value = this.value.replace(/[^0-9\-]/g, '')"
+                />
+              </div>
+              <div class="md3-field col-8">
+                <label>Correo electrónico</label
+                ><input
+                  type="email"
+                  id="newResEmail"
+                  class="md3-input"
+                  placeholder="Ej. correo@ejemplo.com"
+                  list="listEmails"
+                />
+              </div>
+
+              <div class="md3-field col-8">
+                <label>Dirección (calle y número)</label>
+                <input
+                  type="text"
+                  id="newResCalle"
+                  class="md3-input places-input"
+                  placeholder="Ej. Av. Vallarta 123..."
+                  autocomplete="off"
+                />
+              </div>
+              <div class="md3-field col-4">
+                <label>Código postal</label
+                ><input
+                  type="text"
+                  id="newResCP"
+                  class="md3-input"
+                  placeholder="Ej. 45000"
+                />
+              </div>
+
+              <div class="md3-field col-4">
+                <label>País</label>
+                <input
+                  type="text"
+                  id="newResPais"
+                  class="md3-input"
+                  placeholder="Ej. MÉXICO"
+                  list="listPaises"
+                  oninput="
+                    actualizarListaEstados('newResPais', 'newResListEstados')
+                  "
+                />
+              </div>
+              <div class="md3-field col-4">
+                <label>Estado / Provincia</label>
+                <input
+                  type="text"
+                  id="newResEstado"
+                  class="md3-input"
+                  placeholder="Ej. JALISCO"
+                  list="newResListEstados"
+                />
+                <datalist id="newResListEstados"></datalist>
+              </div>
+              <div class="md3-field col-4">
+                <label>Municipio / Ciudad</label
+                ><input
+                  type="text"
+                  id="newResMunicipio"
+                  class="md3-input"
+                  placeholder="Ej. GUADALAJARA"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Vehículo -->
+          <div class="md3-tab-panel" id="newTab-vehiculo">
+            <div class="md3-form-grid">
+              <div class="md3-field col-4">
+                <label>Placas</label
+                ><input
+                  type="text"
+                  id="newResAutoPlacas"
+                  class="md3-input"
+                  placeholder="Ej. JKK-1234"
+                />
+              </div>
+              <div class="md3-field col-4">
+                <label>Marca</label
+                ><input
+                  type="text"
+                  id="newResAutoMarca"
+                  class="md3-input"
+                  placeholder="Ej. TOYOTA"
+                  list="listMarcas"
+                />
+              </div>
+              <div class="md3-field col-4">
+                <label>Color</label
+                ><input
+                  type="text"
+                  id="newResAutoColor"
+                  class="md3-input"
+                  placeholder="Ej. BLANCO"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: Habitación -->
+          <div class="md3-tab-panel" id="newTab-habitacion">
+            <div class="md3-form-grid">
+              <!-- Dual Inputs -->
+              <div class="md3-field col-3">
+                <label>Toallas Blancas</label>
+                <div style="display: flex; gap: 4px">
+                  <input
+                    type="number"
+                    id="newInvToallasBlancasBase"
+                    class="md3-input"
+                    placeholder="Estándar"
+                    title="Estándar"
+                    min="0"
+                    style="width: 50%"
+                  /><input
+                    type="number"
+                    id="newInvToallasBlancasExtra"
+                    class="md3-input"
+                    placeholder="Extra"
+                    title="Extra"
+                    min="0"
+                    style="width: 50%"
+                  />
+                </div>
+              </div>
+              <div class="md3-field col-3">
+                <label>Cobijas</label>
+                <div style="display: flex; gap: 4px">
+                  <input
+                    type="number"
+                    id="newInvCobijasBase"
+                    class="md3-input"
+                    placeholder="Estándar"
+                    title="Estándar"
+                    min="0"
+                    style="width: 50%"
+                  /><input
+                    type="number"
+                    id="newInvCobijasExtra"
+                    class="md3-input"
+                    placeholder="Extra"
+                    title="Extra"
+                    min="0"
+                    style="width: 50%"
+                  />
+                </div>
+              </div>
+              <div class="md3-field col-3">
+                <label>Llave de hab.</label>
+                <div style="display: flex; gap: 4px">
+                  <input
+                    type="number"
+                    id="newInvLlaveBase"
+                    class="md3-input"
+                    placeholder="Est."
+                    title="Estándar"
+                    min="0"
+                    style="width: 50%"
+                  /><input
+                    type="number"
+                    id="newInvLlaveExtra"
+                    class="md3-input"
+                    placeholder="Ext."
+                    title="Extra"
+                    min="0"
+                    style="width: 50%"
+                  />
+                </div>
+              </div>
+              <div class="md3-field col-3">
+                <label>Plancha</label>
+                <div style="display: flex; gap: 4px">
+                  <input
+                    type="number"
+                    id="newInvPlanchaBase"
+                    class="md3-input"
+                    placeholder="Est."
+                    title="Estándar"
+                    min="0"
+                    style="width: 50%"
+                  /><input
+                    type="number"
+                    id="newInvPlanchaExtra"
+                    class="md3-input"
+                    placeholder="Ext."
+                    title="Extra"
+                    min="0"
+                    style="width: 50%"
+                  />
+                </div>
+              </div>
+
+              <!-- Single Inputs -->
+              <div class="md3-field col-2">
+                <label>Toallas mano</label
+                ><input
+                  type="number"
+                  id="newInvToallasMano"
+                  class="md3-input"
+                  placeholder="Ej. 2"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Tapete</label
+                ><input
+                  type="number"
+                  id="newInvTapete"
+                  class="md3-input"
+                  placeholder="Ej. 1"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Televisión</label
+                ><input
+                  type="number"
+                  id="newInvTV"
+                  class="md3-input"
+                  placeholder="Ej. 1"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Teléfono Hab.</label
+                ><input
+                  type="number"
+                  id="newInvTelHab"
+                  class="md3-input"
+                  placeholder="Ej. 1"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Puerta Cristal</label
+                ><input
+                  type="number"
+                  id="newInvPuertaCristal"
+                  class="md3-input"
+                  placeholder="Ej. 1"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Secadora</label
+                ><input
+                  type="number"
+                  id="newInvSecadora"
+                  class="md3-input"
+                  placeholder="Ej. 1"
+                  min="0"
+                />
+              </div>
+
+              <div class="md3-field col-2">
+                <label>Aire Acond.</label
+                ><input
+                  type="number"
+                  id="newInvAire"
+                  class="md3-input"
+                  placeholder="Ej. 1"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Espejos</label
+                ><input
+                  type="number"
+                  id="newInvEspejos"
+                  class="md3-input"
+                  placeholder="Ej. 2"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Tocador</label
+                ><input
+                  type="number"
+                  id="newInvTocador"
+                  class="md3-input"
+                  placeholder="Ej. 1"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Buroes</label
+                ><input
+                  type="number"
+                  id="newInvBuroes"
+                  class="md3-input"
+                  placeholder="Ej. 2"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Cestos basura</label
+                ><input
+                  type="number"
+                  id="newInvCestos"
+                  class="md3-input"
+                  placeholder="Ej. 2"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Vasos cristal</label
+                ><input
+                  type="number"
+                  id="newInvVasos"
+                  class="md3-input"
+                  placeholder="Ej. 4"
+                  min="0"
+                />
+              </div>
+
+              <div class="md3-field col-2">
+                <label>Llave caja fte.</label
+                ><input
+                  type="number"
+                  id="newInvCajaFuerte"
+                  class="md3-input"
+                  placeholder="Ej. 1"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Almohadas</label
+                ><input
+                  type="number"
+                  id="newInvAlmohadas"
+                  class="md3-input"
+                  placeholder="Ej. 4"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Sábanas</label
+                ><input
+                  type="number"
+                  id="newInvSabanas"
+                  class="md3-input"
+                  placeholder="Ej. 2"
+                  min="0"
+                />
+              </div>
+              <div class="md3-field col-2">
+                <label>Colchonetas</label
+                ><input
+                  type="number"
+                  id="newInvColchonetas"
+                  class="md3-input"
+                  placeholder="Ej. 0"
+                  min="0"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- fin md3-modal-body -->
+
+        <div
+          class="md3-modal-actions"
+          style="display: flex; justify-content: space-between; width: 100%"
+        >
+          <div>
+            <button
+              class="md3-btn-icon-action"
+              id="btnCheckinDirecto"
+              title="Guardar y Hacer Check-In"
+              style="display: inline-flex"
+            >
+              <span class="material-symbols-outlined">how_to_reg</span>
+            </button>
+          </div>
+          <div>
+            <button class="md3-btn-text" onclick="cerrarModalNuevaReserva()">
+              Cancelar
+            </button>
+            <button
+              class="md3-btn-filled"
+              id="btnSoloGuardar"
+              onclick="guardarNuevaReserva(false)"
+            >
+              Solo Guardar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODAL: BUSCADOR GLOBAL (CHECK-IN / OUT)                       -->
+    <!-- ============================================================ -->
+    <div
+      id="modalBuscarReservaWrapper"
+      class="md3-modal-wrapper"
+      style="display: none"
+    >
+      <div class="md3-modal-scrim" onclick="cerrarModalBuscarReserva()"></div>
+      <div class="md3-modal-surface" style="max-width: 450px">
+        <div class="md3-modal-header">
+          <h2 class="md3-modal-title" id="mdlBuscarTitle">
+            Buscar Reservación
+          </h2>
+          <button class="md3-icon-button" onclick="cerrarModalBuscarReserva()">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="md3-modal-body" style="padding: 16px 24px 24px">
+          <div class="search-bar" style="max-width: none; margin-bottom: 24px">
+            <span class="material-symbols-outlined search-icon">search</span>
+            <input
+              type="text"
+              id="inputBuscarReserva"
+              class="search-input"
+              placeholder="Nombre o Folio..."
+              oninput="filtrarBusquedaGlobalReservas()"
+            />
+          </div>
+          <div
+            id="listaResultadosBusqueda"
+            style="
+              max-height: 45vh;
+              overflow-y: auto;
+              display: flex;
+              flex-direction: column;
+              gap: 8px;
+              padding-bottom: 8px;
+            "
+          >
+            <!-- Resultados aquí -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODAL: CHECK-OUT (SALIDA ANTICIPADA)                          -->
+    <!-- ============================================================ -->
+    <div
+      id="modalCheckOutWrapper"
+      class="md3-modal-wrapper"
+      style="display: none"
+    >
+      <div class="md3-modal-scrim" onclick="cerrarModalCheckOut()"></div>
+      <div class="md3-modal-surface" style="max-width: 450px">
+        <div class="md3-modal-header">
+          <h2 class="md3-modal-title" style="color: var(--error)">
+            Salida Anticipada
+          </h2>
+          <button class="md3-icon-button" onclick="cerrarModalCheckOut()">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="md3-modal-body" style="padding: 16px 24px 24px">
+          <div
+            style="
+              background: var(--error-container);
+              color: var(--on-error-container);
+              padding: 12px;
+              border-radius: 12px;
+              font-size: 13px;
+              margin-bottom: 20px;
+              line-height: 1.4;
+            "
+          >
+            <p style="margin: 0; font-weight: 700">
+              AVISO DE SALIDA ANTICIPADA
+            </p>
+            <p style="margin: 4px 0 0 0">
+              Este proceso registrará la salida del huésped antes del término de
+              su estancia programada. Asegúrese de realizar el cargo
+              correspondiente.
+            </p>
+          </div>
+          <p
+            id="mdlCheckOutInfo"
+            style="font-size: 15px; margin-bottom: 8px; font-weight: 500"
+          ></p>
+          <div class="md3-field md3-field-full" style="margin-top: 16px">
+            <label>Notas de Salida (Opcional)</label>
+            <textarea
+              id="mdlCheckOutNotas"
+              class="md3-input"
+              rows="2"
+              placeholder="Motivo de la salida anticipada..."
+            ></textarea>
+          </div>
+        </div>
+        <div class="md3-modal-actions">
+          <button class="md3-btn-text" onclick="cerrarModalCheckOut()">
+            Cancelar
+          </button>
+          <button
+            class="md3-btn-filled"
+            id="btnConfirmarCheckOut"
+            style="background: var(--error); color: white"
+          >
+            Confirmar Salida
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODAL: CHECK-IN                                               -->
+    <!-- ============================================================ -->
+    <div
+      id="modalCheckinWrapper"
+      class="md3-modal-wrapper"
+      style="display: none"
+    >
+      <div class="md3-modal-scrim" onclick="cerrarModalCheckin()"></div>
+      <div class="md3-modal-surface" style="max-width: 400px">
+        <div class="md3-modal-header">
+          <h2 class="md3-modal-title">
+            Check-in
+            <span
+              id="mdlCheckinFolio"
+              style="color: var(--primary); font-weight: 600"
+            ></span>
+          </h2>
+          <button class="md3-icon-button" onclick="cerrarModalCheckin()">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="md3-modal-body" style="padding: 16px 24px 24px">
+          <p
+            style="
+              font-size: 14px;
+              color: var(--text-muted);
+              margin-top: 0;
+              margin-bottom: 16px;
+              line-height: 1.5;
+            "
+          >
+            ¡Huésped ha llegado! Verifica la identidad.<br /><br />
+            Huésped:
+            <strong
+              id="mdlCheckinHuesped"
+              style="color: var(--text-main)"
+            ></strong
+            ><br />
+            Habitación:
+            <strong
+              id="mdlCheckinHab"
+              style="color: var(--primary); font-size: 18px"
+            ></strong
+            ><br />
+            Salida:
+            <strong
+              id="mdlCheckinSalida"
+              style="color: var(--text-main)"
+            ></strong>
+          </p>
+        </div>
+        <div class="md3-modal-actions">
+          <button class="md3-btn-text" onclick="cerrarModalCheckin()">
+            Cancelar
+          </button>
+          <button
+            class="md3-btn-filled"
+            id="btnProcesarCheckin"
+            onclick="ejecutarCheckin()"
+          >
+            Confirmar Check-In
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Catálogos para Autocompletado -->
+    <datalist id="listMarcas">
+      <option value="TOYOTA"></option>
+      <option value="NISSAN"></option>
+      <option value="HONDA"></option>
+      <option value="FORD"></option>
+      <option value="CHEVROLET"></option>
+      <option value="VOLKSWAGEN"></option>
+      <option value="MAZDA"></option>
+      <option value="HYUNDAI"></option>
+      <option value="KIA"></option>
+      <option value="BMW"></option>
+      <option value="MERCEDES-BENZ"></option>
+      <option value="AUDI"></option>
+      <option value="JEEP"></option>
+      <option value="DODGE"></option>
+      <option value="MITSUBISHI"></option>
+      <option value="SUZUKI"></option>
+      <option value="RENAULT"></option>
+      <option value="TESLA"></option>
+    </datalist>
+    <datalist id="listEstados">
+      <option value="JALISCO"></option>
+      <option value="COLIMA"></option>
+      <option value="NAYARIT"></option>
+      <option value="MICHOACÁN"></option>
+      <option value="GUANAJUATO"></option>
+      <option value="QUERÉTARO"></option>
+      <option value="CDMX"></option>
+      <option value="EDO. MÉXICO"></option>
+      <option value="AGUASCALIENTES"></option>
+      <option value="NUEVO LEÓN"></option>
+      <option value="SINALOA"></option>
+      <option value="PUEBLA"></option>
+    </datalist>
+    <datalist id="listPaises">
+      <option value="MÉXICO"></option>
+      <option value="ESTADOS UNIDOS"></option>
+      <option value="CANADÁ"></option>
+      <option value="COLOMBIA"></option>
+      <option value="ARGENTINA"></option>
+      <option value="ESPAÑA"></option>
+    </datalist>
+    <datalist id="listEmails">
+      <option value="@gmail.com"></option>
+      <option value="@hotmail.com"></option>
+      <option value="@outlook.com"></option>
+      <option value="@yahoo.com"></option>
+      <option value="@icloud.com"></option>
+    </datalist>
+
+    <!-- Footer Callimar -->
+    <footer class="callimar-footer">
+      <span
+        class="material-symbols-outlined"
+        style="font-size: 16px; color: var(--primary)"
+        >domain</span
+      >
+      <span>
+        &copy; 2026 <strong>Callimar</strong> &mdash; La Quinta Gran Bahía &nbsp;|&nbsp; Todos los
+        derechos reservados 
+      </span>
+    </footer>
+
+    <!-- ============================================================ -->
+    <!-- MODAL: ASIGNACIÓN MASIVA DEL DÍA                            -->
+    <!-- ============================================================ -->
+    <div id="modalAsignacionMasivaWrapper" class="md3-modal-wrapper" style="display:none;">
+      <div class="md3-modal-scrim" onclick="window.cerrarModalAsignacionMasiva()"></div>
+      <div class="md3-modal-surface" style="max-width:1100px;width:95vw;max-height:88vh;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;">
+        <!-- Header uniforme al estilo reservaciones -->
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--border-color);flex-shrink:0;background:var(--bg-surface);">
+          <div>
+            <h2 style="margin:0;font-family:'Google Sans',sans-serif;font-size:22px;font-weight:400;color:var(--on-surface);">Asignación del día</h2>
+            <div id="maBienvenida" style="font-size:13px;color:var(--text-muted);margin-top:2px;"></div>
+          </div>
+          <button class="md3-icon-button" onclick="window.cerrarModalAsignacionMasiva()"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <!-- Tabla sin padding lateral → bordes -->
+        <div style="overflow-y:auto;flex:1;padding:0;">
+          <div id="maListaReservas"></div>
+        </div>
+        <!-- Acciones -->
+        <div class="md3-modal-actions" style="border-top:1px solid var(--border-color);">
+          <button class="md3-btn-text" onclick="window.cerrarModalAsignacionMasiva()">Cancelar</button>
+          <button class="md3-btn-filled" onclick="window.abrirConfirmacionAsignacionMasiva()">Confirmar asignaciones</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODAL: CONFIRMACIÓN ASIGNACIÓN MASIVA                        -->
+    <!-- ============================================================ -->
+    <div id="modalConfirmMasivaWrapper" class="md3-modal-wrapper" style="display:none;z-index:1100;">
+      <div class="md3-modal-scrim" onclick="window.cerrarConfirmMasiva()"></div>
+      <div class="md3-modal-surface" style="max-width:380px;width:90%;border-radius:20px;padding:24px;">
+        <h3 style="margin:0 0 12px;font-family:'Google Sans',sans-serif;font-size:18px;font-weight:500;color:var(--on-surface);">¿Confirmar asignación?</h3>
+        <p style="font-size:14px;color:var(--text-muted);margin:0 0 20px;">Se asignarán <strong id="maConfirmCount">0</strong> habitación(es). Esta acción quedará registrada en el historial de cada reservación.</p>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button class="md3-btn-text" onclick="window.cerrarConfirmMasiva()">Cancelar</button>
+          <button class="md3-btn-filled" onclick="window.ejecutarAsignacionMasiva()">Sí, asignar</button>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
